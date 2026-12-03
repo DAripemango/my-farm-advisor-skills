@@ -10,19 +10,10 @@ import pandas as pd
 import rasterio
 from rasterstats import zonal_stats
 
-CDL_CODES = {
-    0: "No Data",
-    1: "Corn",
-    5: "Soybeans",
-    24: "Winter Wheat",
-    28: "Alfalfa",
-    36: "Forest",
-    38: "Grassland",
-    43: "Open Water",
-    61: "Fallow/Idle",
-    63: "Other",
-    176: "Grass/Pasture",
-}
+from cdl_legend import CROP_CODES, crop_name
+
+# Backwards-compatible name; the values now come from the official legend.
+CDL_CODES = CROP_CODES
 
 
 def filter_cdl_categories(crop_mix: pd.DataFrame) -> pd.DataFrame:
@@ -32,7 +23,11 @@ def filter_cdl_categories(crop_mix: pd.DataFrame) -> pd.DataFrame:
     if "crop_name" not in df.columns:
         return df
     crop_names = pd.Series(df["crop_name"], dtype="object").fillna("").astype(str).str.strip()
-    valid_mask = ~crop_names.eq("No Data") & ~crop_names.str.startswith("Code_")
+    valid_mask = (
+        ~crop_names.eq("No Data")
+        & ~crop_names.str.startswith("Code_")
+        & ~crop_names.str.startswith("Unknown_")
+    )
     return df.loc[valid_mask].copy()
 
 
@@ -137,7 +132,7 @@ def extract_crop_composition(
                         "field_id": field["field_id"],
                         "year": year,
                         "crop_code": int(crop_code),
-                        "crop_name": CDL_CODES.get(int(crop_code), f"Code_{crop_code}"),
+                        "crop_name": crop_name(int(crop_code)),
                         "pixel_count": int(pixel_count),
                         "pct": round(float(pixel_count) / total * 100.0, 2),
                     }
