@@ -281,6 +281,15 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 | Strategy         | Crop strategy and maturity planning workflows                          | [`strategy/INDEX.md`](strategy/INDEX.md)                 |
 | Weather          | NASA POWER weather ingestion and downstream weather analysis           | [`weather/INDEX.md`](weather/INDEX.md)                   |
 
+### Assignment 2 Field-Level EDA
+
+The field-dataset workflow compares boundaries, NASA POWER weather, and 2021–2025 CDL crop
+history across 30 verified IL/IA/NE fields (150 field-years) and renders ten figures. Read the
+runbook at [`eda/eda-field-dataset/GUIDE.md`](eda/eda-field-dataset/GUIDE.md), then open the
+reviewed single-page report at
+[`eda/eda-field-dataset/report/assignment-2-eda.html`](eda/eda-field-dataset/report/assignment-2-eda.html).
+Open the HTML locally or download it with the `report/figures/` folder beside it.
+
 ## Typical Workflow
 
 ```mermaid

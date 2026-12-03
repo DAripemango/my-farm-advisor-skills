@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 2 — Field-Level EDA Report</title>
+<meta name="description" content="Single-page exploratory analysis of 30 Illinois, Iowa, and Nebraska fields: boundaries, NASA POWER weather, and 2021–2025 CDL crop history.">
+<style>
+  :root {
+    --ink: #1c2420;
+    --muted: #5b675f;
+    --line: #d8ded8;
+    --paper: #fbfaf6;
+    --card: #ffffff;
+    --green: #1f5c40;
+    --green-soft: #e8f0ea;
+    --wheat: #b7791f;
+    --wheat-soft: #fbf1df;
+    --soil: #7a4a2b;
+    --blue: #2b5d8a;
+    --red: #9b2c2c;
+    --shadow: 0 1px 2px rgba(28, 36, 32, 0.06), 0 8px 26px rgba(28, 36, 32, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--green);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 0; }
+
+  .wrap {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin: 0 auto;
+  }
+
+  header.masthead {
+    background:
+      radial-gradient(circle at 82% 10%, rgba(183, 121, 31, 0.16), transparent 42%),
+      linear-gradient(160deg, #143b2a 0%, #1f5c40 55%, #2b6b4b 100%);
+    color: #f7f4ea;
+    padding: 3.2rem 0 2.6rem;
+    border-bottom: 6px solid var(--wheat);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.55rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #e8cf9f;
+  }
+
+  h1 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(2rem, 4.4vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    margin: 0;
+    max-width: 54rem;
+    font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+    color: #dce8df;
+  }
+
+  .masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.8rem;
+  }
+
+  .pill {
+    display: inline-block;
+    border: 1px solid rgba(247, 244, 234, 0.32);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    background: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+  }
+
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(251, 250, 246, 0.97);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(28, 36, 32, 0.04);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.82rem;
+  }
+
+  nav.toc .wrap {
+    display: flex;
+    gap: 1.1rem;
+    overflow-x: auto;
+    padding: 0.65rem 0;
+    scrollbar-width: thin;
+  }
+
+  nav.toc a {
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    font-weight: 600;
+    padding: 0.15rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav.toc a:hover,
+  nav.toc a:focus { color: var(--green); border-bottom-color: var(--wheat); }
+
+  main { padding: 2.6rem 0 1rem; }
+
+  section { margin: 0 0 3.4rem; scroll-margin-top: 3.5rem; }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: baseline;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-num {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--wheat);
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: var(--green);
+  }
+
+  h3 {
+    margin: 2rem 0 0.55rem;
+    font-size: 1.22rem;
+    line-height: 1.3;
+    color: var(--soil);
+  }
+
+  h4 {
+    margin: 1.4rem 0 0.4rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.84rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  a { color: var(--green); text-underline-offset: 0.15em; }
+  a:hover { color: var(--soil); }
+
+  .lede {
+    font-size: 1.12rem;
+    color: #2c3831;
+  }
+
+  .note {
+    margin: 1.2rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.97rem;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .note strong { color: var(--green); }
+
+  .warning {
+    background: var(--wheat-soft);
+    border-left-color: var(--wheat);
+  }
+  .warning strong { color: #8a5a12; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 0.8rem;
+    margin: 1.4rem 0 1.7rem;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 0.9rem 1rem 0.85rem;
+    box-shadow: var(--shadow);
+  }
+  .stat.wheat { border-top-color: var(--wheat); }
+  .stat.blue { border-top-color: var(--blue); }
+  .stat.soil { border-top-color: var(--soil); }
+
+  .stat .value {
+    display: block;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.65rem;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--green);
+  }
+  .stat.wheat .value { color: #945d11; }
+  .stat.blue .value { color: var(--blue); }
+  .stat.soil .value { color: var(--soil); }
+
+  .stat .label {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .key-list {
+    margin: 1.1rem 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: key;
+  }
+  .key-list li {
+    position: relative;
+    padding: 0.65rem 0 0.65rem 2.55rem;
+    border-bottom: 1px solid var(--line);
+    counter-increment: key;
+  }
+  .key-list li:last-child { border-bottom: 0; }
+  .key-list li::before {
+    content: counter(key);
+    position: absolute;
+    left: 0;
+    top: 0.72rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .table-wrap {
+    margin: 1.1rem 0 1.6rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.8rem 1rem 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+
+  th, td {
+    padding: 0.55rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  thead th {
+    background: #f1f4ef;
+    color: #34443a;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:nth-child(even) { background: #fcfcf9; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .nowrap { white-space: nowrap; }
+
+  .figure {
+    margin: 1.8rem 0 2.1rem;
+    padding: 0.8rem 0.8rem 1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .figure > a,
+  .figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  .figure > a:focus-visible {
+    outline: 3px solid var(--wheat);
+    outline-offset: 4px;
+  }
+
+  .figure.portrait {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  figcaption {
+    padding: 0.9rem 0.25rem 0;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: #3d4a42;
+  }
+
+  .fig-id {
+    display: inline-block;
+    margin-right: 0.4rem;
+    padding: 0.1rem 0.42rem;
+    border-radius: 4px;
+    background: var(--green);
+    color: #fff;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    vertical-align: 0.08em;
+  }
+
+  .fig-note {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .fig-link {
+    display: inline-block;
+    margin-top: 0.45rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin: 1.2rem 0;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+  }
+  .panel h4 { margin-top: 0; }
+  .panel p:last-child, .panel ul:last-child { margin-bottom: 0; }
+  .panel ul { margin: 0.3rem 0 0.7rem; padding-left: 1.15rem; }
+  .panel li { margin-bottom: 0.3rem; }
+
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  code {
+    font-size: 0.88em;
+    background: #eef1ec;
+    padding: 0.08em 0.32em;
+    border-radius: 3px;
+  }
+  pre {
+    margin: 0.8rem 0 1.2rem;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    background: #14251c;
+    color: #e7efe8;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+
+  .checklist {
+    margin: 0.6rem 0 1.2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .checklist li {
+    position: relative;
+    padding: 0.28rem 0 0.28rem 1.55rem;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 2px;
+    background: var(--green);
+  }
+
+  footer {
+    margin-top: 2rem;
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  footer p { margin-bottom: 0.55rem; }
+
+  .backtop {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    header.masthead { padding: 2.3rem 0 2rem; }
+    .wrap { width: min(1120px, calc(100% - 1.5rem)); }
+    .figure { padding: 0.5rem 0.5rem 0.8rem; }
+    .section-head { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    nav.toc, .skip-link, .backtop { display: none; }
+    header.masthead {
+      background: #143b2a !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 1.2rem 0;
+    }
+    section { break-inside: auto; }
+    .figure, .stat, .panel, .table-wrap, pre { break-inside: avoid; }
+    .figure { box-shadow: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to report</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Assignment 2 &middot; Field-level exploratory analysis</p>
+    <h1>Thirty fields, five seasons, three states</h1>
+    <p class="subtitle">
+      Boundaries, NASA POWER weather, and USDA CDL crop history for 30 verified fields in
+      Illinois, Iowa, and Nebraska &mdash; built from the same runtime data and the ten figures
+      in this folder.
+    </p>
+    <div class="masthead-meta">
+      <span class="pill">30 fields</span>
+      <span class="pill">150 field-years</span>
+      <span class="pill">2021&ndash;2025</span>
+      <span class="pill">IL &middot; IA &middot; NE</span>
+      <span class="pill">10 figures</span>
+      <span class="pill">30 m CDL</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Report sections">
+  <div class="wrap">
+    <a href="#summary">Summary</a>
+    <a href="#scope">Scope &amp; data</a>
+    <a href="#boundaries">Boundaries</a>
+    <a href="#weather">Weather</a>
+    <a href="#cropland">Cropland</a>
+    <a href="#map">Map</a>
+    <a href="#limits">Limitations</a>
+    <a href="#reproduce">Reproduce</a>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <section id="summary">
+    <div class="section-head">
+      <span class="section-num">01 &middot; Summary</span>
+      <h2>What the data supports</h2>
+    </div>
+
+    <p class="lede">
+      The portfolio is a tightly clustered corn&ndash;soybean system. Every field-year is dominated
+      by one of those two crops, field geometry differs mainly in Nebraska, and weather inference
+      is limited less by the number of fields than by the number of NASA POWER cells they share.
+    </p>
+
+    <div class="stat-grid" aria-label="Portfolio at a glance">
+      <div class="stat">
+        <span class="value">30</span>
+        <span class="label">Verified field boundaries, 10 per state</span>
+      </div>
+      <div class="stat wheat">
+        <span class="value">150</span>
+        <span class="label">Field-years with a CDL crop label</span>
+      </div>
+      <div class="stat blue">
+        <span class="value">8</span>
+        <span class="label">NASA POWER cells for all 30 fields</span>
+      </div>
+      <div class="stat soil">
+        <span class="value">98.1%</span>
+        <span class="label">Median dominant-crop share of field</span>
+      </div>
+    </div>
+
+    <ol class="key-list">
+      <li>
+        <strong>Corn or soybeans dominates every field-year.</strong>
+        Corn is the dominant CDL class in 91 field-years and soybeans in 59. The median dominant
+        share is 98.1% of the field; the minimum is 53.1% (<code>il-r3</code>, 2024).
+      </li>
+      <li>
+        <strong>Nebraska is the geometric outlier, not Iowa versus Illinois.</strong>
+        Nebraska fields are smaller (median 143.6 ha) and rounder (median Polsby&ndash;Popper
+        0.496) than Illinois (245.0 ha, 0.322) and Iowa (242.7 ha, 0.320). Iowa and Illinois are
+        statistically indistinguishable on area, perimeter, and compactness.
+      </li>
+      <li>
+        <strong>Weather can only be compared at the POWER-cell level.</strong>
+        The 30 fields collapse to 8 cells (IL 4, IA 3, NE 1), so the effective weather sample is
+        40 cell-years. Within a cell, every field shares the same seasonal series.
+      </li>
+      <li>
+        <strong>Precipitation varies mostly by year; GDD varies mostly by state.</strong>
+        Year explains 42.0% of seasonal precipitation variation, while state explains 78.5% of
+        GDD variation. The POWER cell adds little after state (0.4% and 1.9%).
+      </li>
+      <li>
+        <strong>Non-crop area is real but small and named.</strong>
+        The largest non-crop + unknown share is 6.16% (<code>il-r4</code>, 2025); unknown pixels
+        are zero across all 150 field-years. The <code>il-r7</code> 2024 double-crop class is a
+        crop, not residue: total non-crop there is 1.22%.
+      </li>
+      <li>
+        <strong>CDL and the 2025 CSB label agree for 27 of 30 fields.</strong>
+        Agreement is 90.0% with Cohen&rsquo;s kappa 0.789 [0.533, 1.0]. The three disagreements
+        are <code>ia-r4</code>, <code>ne-r8</code>, and <code>ne-r9</code>; the report keeps both
+        sources rather than choosing a winner.
+      </li>
+      <li>
+        <strong>Rotations are overwhelmingly corn&ndash;soybean alternation.</strong>
+        Of 120 year-to-year transitions, 94 switch between corn and soybeans, 26 stay in corn,
+        and none stay in soybeans. Three fields are continuous corn across all five years.
+      </li>
+    </ol>
+
+    <div class="note">
+      <p>
+        <strong>Reading rule.</strong> Every quantitative result here is descriptive and comes from
+        the Assignment 2 runtime outputs or the package&rsquo;s documented interpretation notes, both
+        listed in <a href="#reproduce">Reproduce</a>. The analysis makes no causal claims about
+        management, yield, or weather response.
+      </p>
+    </div>
+  </section>
+
+  <section id="scope">
+    <div class="section-head">
+      <span class="section-num">02 &middot; Scope &amp; data</span>
+      <h2>The portfolio and its inputs</h2>
+    </div>
+
+    <p>
+      The analysis covers three Assignment 2 growers, 10 fields each, for five growing seasons
+      (2021&ndash;2025). That is 30 real field boundaries and 150 field-year observations. The
+      workflow aborts if either count changes.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Portfolio composition and projection</caption>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Grower</th>
+            <th>Counties (fields)</th>
+            <th>UTM zone</th>
+            <th class="num">Fields</th>
+            <th class="num">Field-years</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Illinois</strong></td>
+            <td><code>il-assignment-grower</code></td>
+            <td>Iroquois (9), Ford (1)</td>
+            <td>EPSG:32616</td>
+            <td class="num">10</td>
+            <td class="num">50</td>
+          </tr>
+          <tr>
+            <td><strong>Iowa</strong></td>
+            <td><code>ia-assignment-grower</code></td>
+            <td>Kossuth (9), Humboldt (1)</td>
+            <td>EPSG:32615</td>
+            <td class="num">10</td>
+            <td class="num">50</td>
+          </tr>
+          <tr>
+            <td><strong>Nebraska</strong></td>
+            <td><code>ne-assignment-grower</code></td>
+            <td>York (10)</td>
+            <td>EPSG:32614</td>
+            <td class="num">10</td>
+            <td class="num">50</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td>3 growers</td>
+            <td>5 county names</td>
+            <td>3 zones</td>
+            <td class="num"><strong>30</strong></td>
+            <td class="num"><strong>150</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Input layers and analytical use</caption>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Source</th>
+            <th>Used for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Field boundaries</td>
+            <td>USDA CSB / FIBOA field boundaries, projected to each field&rsquo;s UTM zone</td>
+            <td>Area, perimeter, Polsby&ndash;Popper compactness, aspect ratio, county overlap, map</td>
+          </tr>
+          <tr>
+            <td>Daily weather</td>
+            <td>NASA POWER, 2021&ndash;2025, Apr&ndash;Oct season (214 days)</td>
+            <td>Seasonal precipitation, GDD (base 10&nbsp;&deg;C), frost windows, variance partition</td>
+          </tr>
+          <tr>
+            <td>Cropland</td>
+            <td>USDA NASS CDL 30&nbsp;m state rasters, official 134-code legend</td>
+            <td>Annual dominant crop, crop composition, non-crop and unknown accounting, rotations</td>
+          </tr>
+          <tr>
+            <td>County lines</td>
+            <td>TIGER/Line counties from the shared geoadmin layer</td>
+            <td>County assignment and farm-level spillover checks</td>
+          </tr>
+          <tr>
+            <td>CSB crop label</td>
+            <td>FIBOA CSB 2025 field label</td>
+            <td>Independent comparison with the 2025 CDL dominant class</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note warning">
+      <p>
+        <strong>Not a random sample.</strong> Ten fields per state from three growers describe this
+        portfolio. They do not represent Illinois, Iowa, Nebraska, or U.S. agriculture, and the
+        state contrasts are comparisons of small convenience groups, not population estimates.
+      </p>
+    </div>
+  </section>
+
+  <section id="boundaries">
+    <div class="section-head">
+      <span class="section-num">03 &middot; Field boundaries</span>
+      <h2>Size and shape separate Nebraska</h2>
+    </div>
+
+    <p>
+      Boundary metrics use each field&rsquo;s metric UTM geometry. Area and perimeter are direct
+      measurements; Polsby&ndash;Popper compactness is <code>4&pi;A / P&sup2;</code>, equal to 1
+      for a circle and lower for irregular or elongated shapes. Aspect ratio is the long-to-short
+      edge ratio of each field&rsquo;s minimum rotated rectangle.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Median boundary metrics by state (n = 10 fields per state)</caption>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th class="num">Area (ha)</th>
+            <th class="num">Perimeter (km)</th>
+            <th class="num">Polsby&ndash;Popper</th>
+            <th class="num">Aspect ratio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Illinois</td><td class="num">245.0</td><td class="num">9.80</td><td class="num">0.322</td><td class="num">1.47</td></tr>
+          <tr><td>Iowa</td><td class="num">242.7</td><td class="num">9.95</td><td class="num">0.320</td><td class="num">1.12</td></tr>
+          <tr><td>Nebraska</td><td class="num">143.6</td><td class="num">6.16</td><td class="num">0.496</td><td class="num">1.31</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Nebraska fields are roughly 100&nbsp;ha smaller than Illinois and Iowa fields and are much
+      more compact. Kruskal&ndash;Wallis tests confirm the state differences for area
+      (H&nbsp;=&nbsp;19.36, p&nbsp;&lt;&nbsp;0.001), perimeter (H&nbsp;=&nbsp;19.36,
+      p&nbsp;&lt;&nbsp;0.001), and compactness (H&nbsp;=&nbsp;13.33, p&nbsp;=&nbsp;0.0013), but not
+      aspect ratio (H&nbsp;=&nbsp;1.57, p&nbsp;=&nbsp;0.457).
+    </p>
+
+    <p>
+      Pairwise Mann&ndash;Whitney tests with Holm correction place the difference entirely between
+      Nebraska and the other two states. Nebraska versus Illinois and Nebraska versus Iowa both
+      have Holm-adjusted p&nbsp;=&nbsp;0.00055 for area and perimeter, with Cliff&rsquo;s delta
+      of 1.0 (complete separation). For compactness, Iowa&ndash;Nebraska has Holm-adjusted
+      p&nbsp;=&nbsp;0.0057 (delta&nbsp;=&nbsp;&minus;0.80) and Illinois&ndash;Nebraska
+      p&nbsp;=&nbsp;0.0039 (delta&nbsp;=&nbsp;&minus;0.86). Iowa versus Illinois is not
+      distinguishable: area p&nbsp;=&nbsp;0.97 and compactness p&nbsp;=&nbsp;0.97.
+    </p>
+
+    <figure class="figure">
+      <img src="figures/b1_boundary_size_shape_by_state.png" alt="Box plots with individual field points comparing field area and Polsby-Popper compactness for Illinois, Iowa, and Nebraska. Nebraska fields are smaller and more compact." loading="lazy" width="2127" height="998">
+      <figcaption>
+        <span class="fig-id">B1</span>
+        <strong>Boundary size and shape by state.</strong>
+        Panel A shows field area; panel B shows Polsby&ndash;Popper compactness. Points are
+        individual fields, boxes show quartiles, and the black line is the median. Nebraska is
+        smaller and rounder; Illinois and Iowa overlap almost completely.
+        <span class="fig-note">Source: USDA CSB/FIBOA boundaries, projected to each field&rsquo;s UTM zone.</span>
+        <a class="fig-link" href="figures/b1_boundary_size_shape_by_state.png">Open B1 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <p>
+      The metric correlation matrix shows why size and shape should not be treated as independent
+      evidence. Area and perimeter are strongly related (&rho;&nbsp;=&nbsp;0.895), perimeter and
+      compactness are almost redundant (&rho;&nbsp;=&nbsp;&minus;0.949), and the convex-hull and
+      bounding-box fill ratios are nearly the same metric (&rho;&nbsp;=&nbsp;0.974). Aspect ratio
+      is the exception: it is only weakly related to the other metrics (&rho; between &minus;0.13
+      and 0.06) and does not separate the states.
+    </p>
+
+    <figure class="figure">
+      <img src="figures/b2_area_perimeter_allometry.png" alt="Log-log scatter of field area against perimeter with per-state fit lines, a square reference line, and labeled elongation outliers il-r2 and ia-r10." loading="lazy" width="1787" height="1186">
+      <figcaption>
+        <span class="fig-id">B2</span>
+        <strong>Area&ndash;perimeter allometry.</strong>
+        Points above the dashed square reference have more perimeter than a compact square of the
+        same area. <code>il-r2</code> has the lowest compactness in the portfolio (0.135), and
+        <code>ia-r10</code> is the other labelled elongation outlier.
+        <span class="fig-note">Shaded bands are 95% residual bands from a per-state log&ndash;log fit.</span>
+        <a class="fig-link" href="figures/b2_area_perimeter_allometry.png">Open B2 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="figures/b3_boundary_metric_correlations.png" alt="Spearman correlation heatmap of six boundary metrics and a text panel of Kruskal-Wallis and pairwise state tests with effect sizes." loading="lazy" width="2315" height="1073">
+      <figcaption>
+        <span class="fig-id">B3</span>
+        <strong>Boundary metric correlations and state tests.</strong>
+        The heatmap shows Spearman &rho; among six metrics; the right panel reports the state
+        tests and medians. Compactness is a distinct axis from aspect ratio, but not from
+        perimeter.
+        <span class="fig-note">Descriptive inference: n&nbsp;=&nbsp;10 per state, so effect sizes and intervals carry the interpretation more than p-values alone.</span>
+        <a class="fig-link" href="figures/b3_boundary_metric_correlations.png">Open B3 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <div class="note">
+      <p>
+        <strong>County context.</strong> Every field sits more than 99% inside one county, but two
+        farms cross a county line at the farm level. In Illinois, <code>il-r8</code> is in Ford
+        while the other nine fields are in Iroquois. In Iowa, <code>ia-r10</code> is in Humboldt
+        while the other nine are in Kossuth. No field straddles a county boundary by more than 1%.
+      </p>
+    </div>
+  </section>
+
+  <section id="weather">
+    <div class="section-head">
+      <span class="section-num">04 &middot; Weather</span>
+      <h2>Eight cells, forty effective cell-years</h2>
+    </div>
+
+    <p>
+      Weather comes from NASA POWER daily data for the April&ndash;October season. The critical
+      design fact is that fields do not have independent weather: POWER returns one series per
+      grid cell, and fields inside a cell share it exactly. The 30 fields fall into 8 cells, so
+      the effective weather sample is 8&nbsp;&times;&nbsp;5&nbsp;=&nbsp;40 cell-years.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>NASA POWER cell membership</caption>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th class="num">Cells</th>
+            <th>Cell centres and field counts</th>
+            <th class="num">Effective cell-years</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Illinois</td>
+            <td class="num">4</td>
+            <td>40.5, &minus;87.500 (4); 40.5, &minus;88.125 (3); 41.0, &minus;87.500 (2); 41.0, &minus;88.125 (1)</td>
+            <td class="num">20</td>
+          </tr>
+          <tr>
+            <td>Iowa</td>
+            <td class="num">3</td>
+            <td>43.0, &minus;93.750 (1); 43.0, &minus;94.375 (4); 43.5, &minus;94.375 (5)</td>
+            <td class="num">15</td>
+          </tr>
+          <tr>
+            <td>Nebraska</td>
+            <td class="num">1</td>
+            <td>41.0, &minus;97.500 (10)</td>
+            <td class="num">5</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>8</strong></td>
+            <td>30 fields</td>
+            <td class="num"><strong>40</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Seasonal precipitation ranges from 455 to 863&nbsp;mm in Iowa, 524 to 831&nbsp;mm in
+      Illinois, and 378 to 620&nbsp;mm in Nebraska. GDD (base 10&nbsp;&deg;C) ranges from 1,667
+      to 1,990 in Iowa, 1,861 to 2,078 in Illinois, and 2,109 to 2,341 in Nebraska. The ranges are
+      computed over cell-years, not over 30 independent field weather stations.
+    </p>
+
+    <figure class="figure">
+      <img src="figures/w1_seasonal_weather_by_field_year.png" alt="Two heatmaps of seasonal precipitation and growing degree days for every field and year, grouped by state and POWER cell. Identical rows inside a cell are visible." loading="lazy" width="2773" height="1825">
+      <figcaption>
+        <span class="fig-id">W1</span>
+        <strong>Seasonal weather by field and year.</strong>
+        Panel A is April&ndash;October precipitation; panel B is GDD base 10&nbsp;&deg;C. Rows are
+        grouped by state and POWER cell, which makes the within-cell duplication explicit: the
+        same five values repeat for every field in a cell.
+        <span class="fig-note">NASA POWER daily data, 2021&ndash;2025. Treat the cell, not the field, as the weather sample.</span>
+        <a class="fig-link" href="figures/w1_seasonal_weather_by_field_year.png">Open W1 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <p>
+      The variance partition sharpens the same point. For precipitation, year accounts for 42.0%
+      of total variation, state for 25.9%, the POWER cell within state for only 0.4%, and the
+      cell-by-year residual for 31.7%. For GDD, state dominates at 78.5%, year is 4.0%, the cell
+      within state is 1.9%, and the residual is 15.6%.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Seasonal weather variance partition (% of total sum of squares)</caption>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="num">State</th>
+            <th class="num">POWER cell within state</th>
+            <th class="num">Year</th>
+            <th class="num">Cell &times; year residual</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Precipitation (Apr&ndash;Oct)</td><td class="num">25.9</td><td class="num">0.4</td><td class="num">42.0</td><td class="num">31.7</td></tr>
+          <tr><td>GDD base 10&nbsp;&deg;C</td><td class="num">78.5</td><td class="num">1.9</td><td class="num">4.0</td><td class="num">15.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Within-state year contrasts are exploratory because each cell contributes only five years.
+      For Iowa, the year effect is p&nbsp;=&nbsp;0.023 for precipitation and p&nbsp;=&nbsp;0.029
+      for GDD. For Illinois, it is p&nbsp;=&nbsp;0.0027 and p&nbsp;=&nbsp;0.0021. Nebraska has a
+      single cell, so its year contrast is descriptive only and no test is run.
+    </p>
+
+    <p>
+      Across the 40 cell-years, seasonal precipitation and GDD are only weakly related
+      (Spearman &rho;&nbsp;=&nbsp;&minus;0.22): wetter cell-years are not systematically cooler.
+      Frost timing is more consistent than the seasonal totals: the last spring frost falls
+      between day 98 and 117 of the year, the first fall frost between day 281 and 326, and the
+      frost-free window ranges from 164 to 213 days.
+    </p>
+
+    <figure class="figure">
+      <img src="figures/w2_seasonal_timing_frost_precip.png" alt="Three panels of monthly precipitation for Illinois, Iowa, and Nebraska by year, plus a panel of last spring and first fall frost dates for 2021 through 2025." loading="lazy" width="2467" height="1451">
+      <figcaption>
+        <span class="fig-id">W2</span>
+        <strong>Seasonal timing and frost windows.</strong>
+        Panel A shows monthly precipitation by state and year; panel B shows last spring frost
+        (circles) and first fall frost (squares) for every field-year. Within-cell fields overlap
+        by construction.
+        <span class="fig-note">Monthly totals from NASA POWER cell data; frost defined as daily minimum temperature below 0&nbsp;&deg;C.</span>
+        <a class="fig-link" href="figures/w2_seasonal_timing_frost_precip.png">Open W2 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="figures/w3_weather_variance_partition.png" alt="Stacked bars showing variance shares for precipitation and GDD, plus a scatterplot of seasonal precipitation against GDD for 40 cell-years." loading="lazy" width="2420" height="1035">
+      <figcaption>
+        <span class="fig-id">W3</span>
+        <strong>Weather variance partition and the precipitation&ndash;GDD relationship.</strong>
+        Panel A attributes variation to state, POWER cell within state, year, and the
+        cell-by-year residual. Panel B plots the 40 cell-years; the weak negative relationship is
+        not a management signal.
+        <span class="fig-note">Field-within-cell variance is zero by construction, so the residual is cell &times; year, not within-field weather noise.</span>
+        <a class="fig-link" href="figures/w3_weather_variance_partition.png">Open W3 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <div class="note warning">
+      <p>
+        <strong>Nebraska is one weather point per year.</strong> Its ten fields share a single
+        POWER cell, so Nebraska weather has one value per season, not ten. Any Nebraska weather
+        statement is a statement about that cell, and Nebraska state-level weather inference is
+        not available from this design.
+      </p>
+    </div>
+  </section>
+
+  <section id="cropland">
+    <div class="section-head">
+      <span class="section-num">05 &middot; Cropland</span>
+      <h2>A stable corn&ndash;soybean system with named edges</h2>
+    </div>
+
+    <p>
+      CDL composition is recomputed from the 30&nbsp;m state rasters with the official USDA NASS
+      legend. Shares are reported under two denominators: share of the whole field (including
+      non-crop and unknown pixels) and share of mapped crop area only. Non-crop and unknown area is
+      never renormalised into a crop class.
+    </p>
+
+    <div class="stat-grid" aria-label="Cropland headline numbers">
+      <div class="stat">
+        <span class="value">91</span>
+        <span class="label">Field-years dominated by corn</span>
+      </div>
+      <div class="stat wheat">
+        <span class="value">59</span>
+        <span class="label">Field-years dominated by soybeans</span>
+      </div>
+      <div class="stat soil">
+        <span class="value">6.16%</span>
+        <span class="label">Largest non-crop + unknown share (il-r4, 2025)</span>
+      </div>
+      <div class="stat blue">
+        <span class="value">0</span>
+        <span class="label">Unknown CDL pixels in 150 field-years</span>
+      </div>
+    </div>
+
+    <p>
+      Dominance is strong and stable. The median dominant share is 98.1% of the field, the 10th
+      percentile is 95.7%, and the 90th percentile is 99.3%. The one low outlier is
+      <code>il-r3</code> in 2024 at 53.1% corn; it remains the dominant class, but the field is
+      close to an even split that year. Switching denominators never changes the dominant crop
+      (<code>dominant_crop_invariant</code> passes for all 150 field-years).
+    </p>
+
+    <figure class="figure">
+      <img src="figures/c1_field_year_crop_share.png" alt="Heatmap of dominant crop share for 30 fields across five years, with red outlines around field-years where non-crop plus unknown area reaches 3 percent, plus a ranked bar chart of the largest such shares." loading="lazy" width="2789" height="1781">
+      <figcaption>
+        <span class="fig-id">C1</span>
+        <strong>Dominant crop share and non-crop + unknown area.</strong>
+        Each cell is a field-year labelled by its dominant crop (C&nbsp;=&nbsp;corn,
+        S&nbsp;=&nbsp;soybeans) and share of field. Red outlines mark field-years with at least
+        3% non-crop + unknown area; the bars rank the largest cases.
+        <span class="fig-note">Official 134-code legend applied to 30&nbsp;m CDL rasters, 2021&ndash;2025.</span>
+        <a class="fig-link" href="figures/c1_field_year_crop_share.png">Open C1 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <p>
+      The two-denominator view separates composition from accounting. In 2025, for example,
+      Illinois is about 69.6% corn and 27.8% soybeans as a share of field area; Nebraska is 82.4%
+      corn and 16.2% soybeans. Those shares barely move when divided by mapped crop area, because
+      non-crop and unknown pixels are a small share of these fields. The important difference is
+      structural: the crop-area denominator drops non-crop and unknown entirely, while the field
+      denominator keeps them visible.
+    </p>
+
+    <figure class="figure">
+      <img src="figures/c2_crop_composition_dual_denominator.png" alt="Two stacked bar charts of crop composition by state and year, one using share of all field pixels and one using share of mapped crop area." loading="lazy" width="2599" height="1150">
+      <figcaption>
+        <span class="fig-id">C2</span>
+        <strong>Composition under two denominators.</strong>
+        Panel A divides by all field pixels; panel B divides by mapped crop pixels only. Corn and
+        soybeans dominate both views, and the difference between panels is the treatment of
+        non-crop and unknown area.
+        <span class="fig-note">No field-year changes its dominant crop between denominators; share-of-field is the honest denominator for non-crop-aware reporting.</span>
+        <a class="fig-link" href="figures/c2_crop_composition_dual_denominator.png">Open C2 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <h3>CDL versus CSB in 2025</h3>
+
+    <p>
+      The CSB label and the CDL 2025 dominant class agree for 27 of 30 fields: 90.0% agreement
+      with Cohen&rsquo;s kappa 0.789 and a bootstrap 95% interval of [0.533, 1.0]. The interval is
+      wide because there are only 30 fields and the classes are unbalanced. The three
+      disagreements are genuine cross-source differences, not coding slips.
+    </p>
+
+    <div class="two-col">
+      <div class="panel">
+        <h4>Disagreements</h4>
+        <ul>
+          <li><code>ia-r4</code>: CSB corn, CDL soybeans</li>
+          <li><code>ne-r8</code>: CSB soybeans, CDL corn (98.4% CDL corn)</li>
+          <li><code>ne-r9</code>: CSB soybeans, CDL corn (99.6% CDL corn)</li>
+        </ul>
+        <p>The report keeps both sources and does not designate one as correct.</p>
+      </div>
+      <div class="panel">
+        <h4>Why this is a comparison, not validation</h4>
+        <p>
+          CSB is an independent field label from FIBOA; CDL is an annual 30&nbsp;m classification.
+          A disagreement can reflect timing, label definition, or classification error. With one
+          CSB year, there is no way to estimate either source&rsquo;s error rate.
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>2025 CDL dominant class versus FIBOA CSB label (counts)</caption>
+        <thead>
+          <tr>
+            <th>CSB label &darr; / CDL class &rarr;</th>
+            <th class="num">Corn</th>
+            <th class="num">Soybeans</th>
+            <th class="num">Other crop</th>
+            <th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Corn</td><td class="num">17</td><td class="num">1</td><td class="num">0</td><td class="num">18</td></tr>
+          <tr><td>Soybeans</td><td class="num">2</td><td class="num">10</td><td class="num">0</td><td class="num">12</td></tr>
+          <tr><td>Other crop</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td><strong>Total</strong></td><td class="num"><strong>19</strong></td><td class="num"><strong>11</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>30</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Rotations and diversity</h3>
+
+    <p>
+      Year-to-year transitions are dominated by corn&ndash;soybean alternation: 46 corn-to-soybean
+      and 48 soybean-to-corn transitions. There are 26 corn-to-corn transitions and zero
+      soybean-to-soybean transitions. Three fields stay in corn for all five years
+      (<code>il-r3</code>, <code>ne-r4</code>, <code>ne-r5</code>), while the other 27 follow a
+      two-crop pattern.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Crop transitions across four year steps (30 fields &times; 4 = 120 transitions)</caption>
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>To</th>
+            <th class="num">Transitions</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Corn</td><td>Corn</td><td class="num">26</td><td>Includes the three continuous-corn fields</td></tr>
+          <tr><td>Corn</td><td>Soybeans</td><td class="num">46</td><td>Alternation</td></tr>
+          <tr><td>Soybeans</td><td>Corn</td><td class="num">48</td><td>Alternation</td></tr>
+          <tr><td>Soybeans</td><td>Soybeans</td><td class="num">0</td><td>No back-to-back soybean years in this portfolio</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Shannon diversity over the five annual dominant crops is 0.673 for a two-crop rotation,
+      0.500 for a field with one corn&ndash;soybean switch and four corn years, and 0 for
+      continuous corn. Diversity rises with field area (Spearman &rho;&nbsp;=&nbsp;0.451,
+      p&nbsp;=&nbsp;0.0123), but the pattern is entangled with state and scale: Nebraska fields
+      are smaller and more often continuous corn, so this is a portfolio pattern, not evidence
+      that larger fields are managed more diversely.
+    </p>
+
+    <figure class="figure">
+      <img src="figures/c3_cdl_csb_agreement_rotation.png" alt="Three panels: a 2025 CDL versus CSB confusion matrix, a crop transition matrix, and rotation diversity against field area." loading="lazy" width="2723" height="1173">
+      <figcaption>
+        <span class="fig-id">C3</span>
+        <strong>CDL versus CSB, transitions, and rotation diversity.</strong>
+        Panel A is the 2025 confusion matrix with kappa; panel B counts year-to-year transitions;
+        panel C plots Shannon diversity against field area. Continuous-corn fields sit at zero
+        diversity.
+        <span class="fig-note">Kappa interval bootstraps fields (2,000 draws). Diversity is computed over the five annual dominant crops. No causal claim.</span>
+        <a class="fig-link" href="figures/c3_cdl_csb_agreement_rotation.png">Open C3 full size &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <p>
+      Corn share differs by state (Kruskal&ndash;Wallis p&nbsp;=&nbsp;0.0087). The median
+      per-field mean corn share is 51.3% in Iowa, 58.8% in Illinois, and 78.9% in Nebraska. The
+      pairwise contrast is
+      Nebraska versus the other two: Iowa&ndash;Nebraska Holm p&nbsp;=&nbsp;0.023 (Cliff&rsquo;s
+      delta&nbsp;=&nbsp;&minus;0.74) and Illinois&ndash;Nebraska Holm p&nbsp;=&nbsp;0.028
+      (delta&nbsp;=&nbsp;&minus;0.66). Iowa versus Illinois is not distinguishable
+      (p&nbsp;=&nbsp;0.85).
+    </p>
+
+    <div class="note">
+      <p>
+        <strong>Legend check.</strong> <code>il-r7</code> in 2024 is the test case for the official
+        legend: 11.7% of the field is code 26, double-crop winter wheat/soybeans, which is a crop
+        class. Total non-crop area in that field-year is 1.22%. Treating the class as residue or
+        as unmapped would overstate non-crop area by an order of magnitude.
+      </p>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="section-head">
+      <span class="section-num">06 &middot; Map</span>
+      <h2>Where the portfolio sits</h2>
+    </div>
+
+    <p>
+      The map uses three state UTM panels so distances are in metres and shapes are not distorted
+      by a national projection. Each panel shows the 2025 CDL dominant crop, county boundaries,
+      POWER cell boundaries, and the two farm-level county spillovers.
+    </p>
+
+    <figure class="figure portrait">
+      <a href="figures/m1_field_portfolio_map.png">
+        <img src="figures/m1_field_portfolio_map.png" alt="Three stacked UTM maps of the 30 fields in Illinois, Iowa, and Nebraska, colored by 2025 CDL crop, with county lines, POWER cell boundaries, north arrows, and county spillover callouts." loading="lazy" width="1033" height="2487">
+      </a>
+      <figcaption>
+        <span class="fig-id">M1</span>
+        <strong>Field portfolio map.</strong>
+        Illinois, Iowa, and Nebraska panels use EPSG:32616, 32615, and 32614 respectively. Orange
+        is corn, teal is soybeans, and blue is other crop. Dashed blue lines are POWER cell
+        boundaries; grey lines are county boundaries.
+        <span class="fig-note">County spillover callouts: <code>il-r8</code> (Ford) and <code>ia-r10</code> (Humboldt). No field straddles a county line by more than 1%.</span>
+        <a class="fig-link" href="figures/m1_field_portfolio_map.png">Open M1 full size &rarr;</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="limits">
+    <div class="section-head">
+      <span class="section-num">07 &middot; Limitations</span>
+      <h2>What this analysis cannot say</h2>
+    </div>
+
+    <p>
+      The results are useful for describing this portfolio and for exposing data-design issues.
+      They are not a basis for yield response, management recommendations, or state-level
+      generalization. The main limits are structural, not cosmetic.
+    </p>
+
+    <div class="two-col">
+      <div class="panel">
+        <h4>Sample and inference</h4>
+        <ul>
+          <li>Ten fields per state from three growers; a convenience sample, not a probability sample.</li>
+          <li>Thirty fields is enough for descriptive comparisons but not for precise state effects.</li>
+          <li>Five seasons limit trend and year-effect claims, especially within a single cell.</li>
+          <li>All tests are rank-based and descriptive; no causal identification.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Weather design</h4>
+        <ul>
+          <li>POWER cells are the effective sample: 8 cells, 40 cell-years, not 30 stations.</li>
+          <li>Fields within a cell share an identical daily series; treating them as replicates would inflate confidence.</li>
+          <li>Nebraska has one cell, so its weather is descriptive only.</li>
+          <li>Season is April&ndash;October; winter, planting-date, and in-season windows are not analyzed.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Cropland data</h4>
+        <ul>
+          <li>CDL is a 30&nbsp;m classified product with known error; the <a href="../GUIDE.md#interpretation-notes">workflow guide</a> records overall accuracy of roughly 75&ndash;82% for these years (81.6%, 80.9%, 81.6%, 77.5%, 75.4%).</li>
+          <li>Mixed pixels and small classes are summarized by a dominant-class rule, which hides sub-field variation.</li>
+          <li>&ldquo;Other crop&rdquo; pools several classes; the analysis does not separate them.</li>
+          <li>CSB provides one 2025 label, so cross-source agreement cannot be estimated over time.</li>
+          <li>All rasters are 30&nbsp;m, including 2024 and 2025; they are not 10&nbsp;m.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Context and operations</h4>
+        <ul>
+          <li>No planting dates, tillage, irrigation, variety, or yield data, so crop sequence cannot be linked to management or output.</li>
+          <li>County assignment uses majority field area; two farms cross county lines at the farm level.</li>
+          <li>Field boundaries are source geometry, not a legal survey.</li>
+          <li>The report is static; it reflects the runtime snapshot listed in the footer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note warning">
+      <p>
+        <strong>Do not read the weather comparisons as field-level experiments.</strong> The correct
+        unit is the POWER cell. A finding such as &ldquo;Nebraska is warmer&rdquo; is a statement
+        about one Nebraska cell over five years, not about ten independent Nebraska fields.
+      </p>
+    </div>
+  </section>
+
+  <section id="reproduce">
+    <div class="section-head">
+      <span class="section-num">08 &middot; Reproduce</span>
+      <h2>Rebuild the numbers and figures</h2>
+    </div>
+
+    <p>
+      The analysis is a reproducible package under
+      <code>my-farm-advisor/eda/eda-field-dataset/src</code>. It writes only to the runtime root,
+      never over Assignment 1 tables, maps, or shared rasters. Run it from <code>src/</code> with
+      the runtime virtual environment:
+    </p>
+
+    <pre><code>export DATA_PIPELINE_DATA_ROOT=/home/coder/my-farm-advisor-runtime
+export MY_FARM_ADVISOR_SKILL_ROOT=/home/coder/workspace/my-farm-advisor-skills
+cd my-farm-advisor/eda/eda-field-dataset/src
+
+# Analysis without rendering (fast sanity pass)
+"${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" run_eda.py --skip-render
+
+# Full run: analysis plus ten figures
+"${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" run_eda.py
+
+# Verify stored figures and figure-data hashes
+"${DATA_PIPELINE_DATA_ROOT}/data-pipeline/.venv/bin/python" run_eda.py --check</code></pre>
+
+    <p>
+      Outputs default to <code>${DATA_PIPELINE_DATA_ROOT}/assignment-2/eda</code>. The ten PNGs in
+      this report&rsquo;s <code>figures/</code> folder are byte-identical to the runtime figures;
+      their SHA-256 hashes were compared after copying. The report itself adds no new analysis.
+    </p>
+
+    <div class="two-col">
+      <div class="panel">
+        <h4>Run checks (11/11)</h4>
+        <ul class="checklist">
+          <li>30 fields</li>
+          <li>150 field-years</li>
+          <li>Unknown CDL pixels are zero</li>
+          <li>Dominant crop invariant across denominators</li>
+          <li>CDL pixel totals match Assignment 1</li>
+          <li>CDL unmapped totals match Assignment 1</li>
+          <li>Weather identical within a POWER cell</li>
+          <li>Nebraska has one cell</li>
+          <li>Polsby&ndash;Popper inside [0, 1]</li>
+          <li>Runtime inputs unchanged before/after</li>
+          <li>Ten figures present</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Verify the package</h4>
+        <p>
+          From the repository root, run the structural validator and the CDL legend tests:
+        </p>
+        <pre><code>./scripts/validate.sh
+
+python -m unittest discover \
+  -s my-farm-advisor/soil/cdl-cropland/tests -v</code></pre>
+        <p>
+          The EDA check suite passes 11/11, <code>run_eda.py --check</code> passes, and the CDL
+          legend regression tests pass 7/7.
+        </p>
+      </div>
+    </div>
+
+    <h3>Provenance</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Report and runtime snapshot</caption>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Runtime output</td><td><code>/home/coder/my-farm-advisor-runtime/assignment-2/eda</code></td></tr>
+          <tr><td>Generated at</td><td>2026-12-03 03:26:23 UTC</td></tr>
+          <tr><td>Git branch / commit</td><td><code>assignment-2</code> at <code>8b12e63</code> (dirty worktree during generation)</td></tr>
+          <tr><td>CDL legend</td><td>Canonical 134-code file in <code>my-farm-advisor/soil/cdl-cropland/src/cdl_class_codes.csv</code></td></tr>
+          <tr><td>Figures</td><td>10 PNGs, copied from the runtime and hash-verified</td></tr>
+          <tr><td>Report source</td><td>This single HTML file with inline CSS; no external scripts, fonts, or CDNs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      For the full runbook, output schema, and interpretation notes, read the
+      <a href="../GUIDE.md">field-dataset guide</a>. For routing back into the skill, start at the
+      <a href="../../INDEX.md">EDA index</a> or the <a href="../../../README.md">skill README</a>.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <strong>Assignment 2 &mdash; Field-Level EDA Report.</strong>
+      Generated from the My Farm Advisor runtime on 2026-12-03. Descriptive analysis of 30 fields
+      and 150 field-years; no causal claims.
+    </p>
+    <p>
+      Figures B1&ndash;B3, W1&ndash;W3, C1&ndash;C3, and M1 are the validated outputs of
+      <code>my-farm-advisor/eda/eda-field-dataset</code>. CDL class names come from the official
+      USDA NASS legend; weather comes from NASA POWER; boundaries and CSB labels come from USDA
+      CSB/FIBOA.
+    </p>
+    <p><a class="backtop" href="#main">&uarr; Back to top</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
