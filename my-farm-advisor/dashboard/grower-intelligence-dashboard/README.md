@@ -5,9 +5,9 @@ boundaries, five years of USDA CDL crop history, daily NASA POWER weather on thr
 distinct grid cells, Sentinel-2 NDVI on the three fields where scenes exist, and
 survey-estimated SSURGO soil properties for all ten fields.
 
-**Status:** Phase 1 (dataset bundle) approved and in progress. The Streamlit interface
-is not built yet. Generated demo data is not committed until the bundle audit is
-reviewed.
+**Status:** Phase 1 (dataset bundle) built and validated; awaiting audit approval. All
+seven soil-method gates pass and 31 tests pass. The Streamlit interface is not built
+yet. Generated demo data is not committed until the bundle audit is approved.
 
 ## Why this dashboard is different
 
