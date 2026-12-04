@@ -1,0 +1,47 @@
+# Provenance
+
+Source and license record for the grower intelligence dashboard.
+
+## Repository content
+
+| Item | Origin |
+| --- | --- |
+| Dashboard code, docs, tests | Original work for the Assignment 4 final project, built on the My Farm Advisor skill conventions |
+| Demo bundle under `examples/iowa-grower/output/` | Generated from the runtime data listed below; not yet committed |
+
+## Data sources
+
+| Dataset | Provider | Access | License / terms |
+| --- | --- | --- | --- |
+| Field boundaries | USDA Common Land Unit / FIBOA polygons via the existing My Farm Advisor runtime | Runtime, pre-existing | USDA public data; see the runtime provenance record |
+| SSURGO soil survey | USDA NRCS Soil Data Access, `https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest` | Live query, cached at build time | USDA public data, no key required |
+| SoilGrids 250 m | ISRIC World Soil Information, `https://files.isric.org/soilgrids/latest/data/` | Runtime, pre-existing | CC-BY-4.0 |
+| NASA POWER daily weather | NASA Langley POWER, `https://power.larc.nasa.gov/` | Runtime, pre-existing | NASA open data |
+| Sentinel-2 L2A | Copernicus / ESA via the existing runtime ingest | Runtime, pre-existing | Copernicus open data |
+| USDA CDL | USDA NASS Cropland Data Layer | Runtime, pre-existing | USDA public data |
+
+## Method provenance
+
+- SSURGO queries: map units from `SDA_Get_Mukey_from_intersection_with_WktWgs84`, horizon
+  rows filtered to `hzdept_r < 30`, map-unit polygons from the SDA mupolygon service.
+- Area weighting: polygons clipped to the field boundary and projected to EPSG:5070
+  (CONUS Albers equal-area) for area measurement.
+- Organic matter to organic carbon: `SOC = OM / 1.724` (van Bemmelen), with a 2.0
+  sensitivity bound.
+- Carbon stock: horizon-level `SOC% * bulk density * thickness`, summed over 0-30 cm.
+
+## Access record
+
+| Date | Action |
+| --- | --- |
+| 2026-12-04 | Read-only SSURGO audit of all ten Iowa fields; 10/10 fields fully covered |
+| 2026-12-04 | Phase 0 scaffold created on `final-project` from `assignment-3` |
+
+Per-build access timestamps, query hashes, response hashes, and package versions are
+written to `provenance.json` next to the generated bundle.
+
+## Attribution
+
+SSURGO: USDA Natural Resources Conservation Service. SoilGrids: ISRIC World Soil
+Information. NASA POWER: NASA Langley Research Center. Sentinel-2: Copernicus/ESA.
+CDL: USDA National Agricultural Statistics Service.
