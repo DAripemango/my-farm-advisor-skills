@@ -70,9 +70,9 @@ To use the runtime backend, choose **Coder runtime data** in the sidebar and
 point **Runtime root** at the directory containing `assignment-4/` (by default
 `~/my-farm-advisor-runtime`, or `DATA_PIPELINE_DATA_ROOT`).
 
-The optional **Show basemap** checkbox loads CARTO tiles. With it off, the map uses a
-self-contained empty style, so boundaries, charts, selectors, and all five tabs work with
-no external tile requests.
+The **Show basemap** checkbox loads CARTO Positron tiles and is on by default. With it
+off, the map uses a self-contained empty style, so boundaries, labels, charts, selectors,
+and all five tabs work with no external tile requests.
 
 ## Validate
 

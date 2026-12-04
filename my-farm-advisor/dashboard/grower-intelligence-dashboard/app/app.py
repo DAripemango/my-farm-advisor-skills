@@ -34,9 +34,10 @@ from data import (
     runtime_root,
     season_table,
 )
-from map_layers import CROP_COLORS, build_deck
+from map_layers import CROP_COLORS, SOC_BINS, build_deck
 
 CROP_CODE = {"Corn": 0, "Soybeans": 1, "Grass/Pasture": 2, "Unknown": 2}
+CROP_LEGEND_ORDER = ["Corn", "Soybeans", "Grass/Pasture", "Forest"]
 CELL_COLORS = ["#1B7F5A", "#D99A1B", "#4C78A8"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -63,19 +64,82 @@ def chart(fig: go.Figure, caption: str | None = None) -> None:
         st.caption(caption)
 
 
+def interpretation(text: str) -> None:
+    """Restrained callout for evidence-based interpretation."""
+    with st.container(border=True):
+        st.markdown("**Interpretation**")
+        st.markdown(text)
+
+
+def map_legend(fields: pd.DataFrame, color_by: str, selected: str | None = None) -> None:
+    chip = (
+        "display:inline-flex;align-items:center;gap:6px;margin:0 16px 0 0;"
+        "font-size:0.82rem;color:#2b2b2b;white-space:nowrap;"
+    )
+    swatch = (
+        "display:inline-block;width:13px;height:13px;border-radius:2px;"
+        "border:1px solid #26372b;"
+    )
+    if color_by == "Crop 2025":
+        title = "Crop legend"
+        items = [
+            (crop, CROP_COLORS[crop])
+            for crop in CROP_LEGEND_ORDER
+            if crop in set(fields["crop_2025"])
+        ]
+    else:
+        title = "Survey SOC legend"
+        items = [(f"{label} t C/ha", color) for label, color, _low, _high in SOC_BINS]
+
+    chips = "".join(
+        f'<span style="{chip}"><span style="{swatch}background:{color};"></span>{label}</span>'
+        for label, color in items
+    )
+    if selected:
+        chips += (
+            f'<span style="{chip}"><span style="{swatch}background:transparent;'
+            'border:2px solid #1565C0;"></span>Selected field</span>'
+        )
+    st.markdown(
+        '<div style="padding:8px 12px;border:1px solid #E2DFD6;border-radius:6px;'
+        'background:#FAF9F6;margin:0.35rem 0 0.7rem;display:flex;flex-wrap:wrap;'
+        'align-items:center;gap:6px 0;">'
+        '<span style="font-size:0.72rem;font-weight:700;letter-spacing:0.05em;'
+        'text-transform:uppercase;color:#5f5f5f;margin-right:14px;">'
+        f"{title}</span>{chips}</div>",
+        unsafe_allow_html=True,
+    )
+
+
 def field_map(
     fields: pd.DataFrame,
     selected: str | None = None,
     color_by: str = "Crop 2025",
-    basemap: bool = False,
-    height: int = 480,
+    basemap: bool = True,
+    height: int = 640,
 ) -> None:
-    deck = build_deck(fields, selected=selected, color_by=color_by, basemap=basemap)
-    st.pydeck_chart(deck, height=height, width="stretch")
-    st.caption(
-        "Pan, zoom, and hover the polygons. The basemap is optional and off by default, "
-        "so the map still works without external tile access."
+    map_legend(fields, color_by, selected=selected)
+    deck = build_deck(
+        fields,
+        selected=selected,
+        color_by=color_by,
+        basemap=basemap,
+        height=height,
     )
+    st.pydeck_chart(deck, height=height, width="stretch")
+    if selected:
+        st.caption(
+            "The selected field is outlined in blue. All boundaries are WGS84 "
+            "(EPSG:4326) polygons, auto-fitted to the selected field. Hover a field for "
+            "survey SOC, AWC, OM, and NDVI status. Basemap off gives a fully offline view."
+        )
+    else:
+        st.caption(
+            "All ten WGS84 (EPSG:4326) boundaries are auto-fitted to the view with labels "
+            "at their centroids. Hover for survey SOC, AWC, OM, and NDVI status. Fields are "
+            "roughly 2 km across inside a ~60 km extent, so use Field Explorer for a close-up. "
+            "The basemap is on by default; turn it off for a fully offline map."
+        )
 
 
 def soc_interpretation(fields: pd.DataFrame) -> str:
@@ -157,7 +221,7 @@ def render_overview(data: DashboardData, fields: pd.DataFrame, basemap: bool) ->
         metric("Weather cells", f"{grower['weather_cells']}", "NASA POWER grid cells, not ten independent field series.")
 
     st.divider()
-    left, right = st.columns([1, 1.25])
+    left, right = st.columns([0.85, 1.6])
     with left:
         st.markdown("#### 2025 crop mix")
         mix = (
@@ -175,36 +239,67 @@ def render_overview(data: DashboardData, fields: pd.DataFrame, basemap: bool) ->
             color_discrete_map=CROP_COLORS,
         )
         fig.update_traces(textinfo="label+percent", hovertemplate="%{label}<br>%{value:.1f} ha<extra></extra>")
-        fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), showlegend=False)
+        fig.update_layout(height=390, margin=dict(l=10, r=10, t=10, b=10), showlegend=False)
         chart(fig, "Crop shares use dominant CDL class per field and field area.")
     with right:
         st.markdown("#### Soil carbon vs available water")
-        fig = px.scatter(
-            fields,
-            x="awc_in",
-            y="soc_t_ha",
-            size="area_ha",
-            color="crop_2025",
-            hover_name="field_id",
-            color_discrete_map=CROP_COLORS,
-            labels={
-                "awc_in": "Available water capacity, 0–30 cm (in)",
-                "soc_t_ha": "Survey SOC, 0–30 cm (t C/ha)",
-                "area_ha": "Area (ha)",
-                "crop_2025": "Crop 2025",
-            },
-            error_y=fields["soc_t_ha"] - fields["soc_low_t_ha"],
+        plot_fields = fields.copy()
+        plot_fields["sensitivity_span"] = plot_fields["soc_t_ha"] - plot_fields["soc_low_t_ha"]
+        area_low = float(plot_fields["area_ha"].min())
+        area_high = float(plot_fields["area_ha"].max())
+        area_span = max(area_high - area_low, 1e-9)
+        plot_fields["marker_size"] = 12.0 + 12.0 * (
+            (plot_fields["area_ha"] - area_low) / area_span
         )
-        fig.add_vline(x=means["awc_in"], line_dash="dot", line_color="#888")
-        fig.add_hline(y=means["soc_t_ha"], line_dash="dot", line_color="#888")
-        fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10))
+        fig = go.Figure()
+        for crop in CROP_LEGEND_ORDER + ["Unknown"]:
+            subset = plot_fields[plot_fields["crop_2025"] == crop]
+            if subset.empty:
+                continue
+            fig.add_trace(
+                go.Scatter(
+                    x=subset["awc_in"],
+                    y=subset["soc_t_ha"],
+                    mode="markers+text",
+                    name=crop,
+                    text=subset["field_id"],
+                    textposition="top center",
+                    textfont=dict(size=9, color="#303030"),
+                    marker=dict(
+                        size=subset["marker_size"].tolist(),
+                        color=CROP_COLORS.get(crop, CROP_COLORS["Unknown"]),
+                        line=dict(width=1, color="white"),
+                    ),
+                    customdata=subset[["soc_low_t_ha", "om_pct", "area_ha"]].to_numpy(),
+                    error_y=dict(
+                        type="data",
+                        symmetric=False,
+                        array=[0.0] * len(subset),
+                        arrayminus=subset["sensitivity_span"].tolist(),
+                        color="#8A8A8A",
+                        thickness=1.2,
+                        width=0,
+                    ),
+                    hovertemplate=(
+                        "<b>%{text}</b><br>"
+                        "AWC %{x:.2f} in · Survey SOC %{y:.1f} t C/ha<br>"
+                        "OM/2.0 lower bound %{customdata[0]:.1f} t C/ha<br>"
+                        "OM %{customdata[1]:.2f}% · %{customdata[2]:.0f} ha<extra></extra>"
+                    ),
+                )
+            )
+        fig.update_xaxes(title_text="Available water capacity, 0–30 cm (in)")
+        fig.update_yaxes(title_text="Survey SOC, 0–30 cm (t C/ha)")
+        fig.add_vline(x=means["awc_in"], line_dash="dot", line_color="#8A8A8A", line_width=1)
+        fig.add_hline(y=means["soc_t_ha"], line_dash="dot", line_color="#8A8A8A", line_width=1)
+        fig.update_layout(height=390, margin=dict(l=10, r=10, t=10, b=10), legend_title="Crop 2025")
         chart(
             fig,
-            "Bubble size is field area; vertical bars are the OM/2.0 sensitivity bound. "
-            "Dotted lines are grower area-weighted means.",
+            "Points are central survey estimates. The one-sided lower bar is the OM ÷ 2.0 "
+            "sensitivity bound, not a confidence interval. Dotted lines are area-weighted grower means.",
         )
 
-    st.info(soc_interpretation(fields))
+    interpretation(soc_interpretation(fields))
 
     st.markdown("#### Field boundaries")
     color_by = st.radio(
@@ -213,7 +308,7 @@ def render_overview(data: DashboardData, fields: pd.DataFrame, basemap: bool) ->
         horizontal=True,
         key="overview_map_color",
     )
-    field_map(fields, color_by=color_by, basemap=basemap, height=520)
+    field_map(fields, color_by=color_by, basemap=basemap, height=640)
 
 
 def render_weather(data: DashboardData, basemap: bool) -> None:
@@ -274,7 +369,7 @@ def render_weather(data: DashboardData, basemap: bool) -> None:
 
     wet_cell = table.loc[table["Precip mm"].idxmax()]
     dry_cell = table.loc[table["Precip mm"].idxmin()]
-    st.info(
+    interpretation(
         f"In {year}, **{wet_cell['NASA POWER cell']}** has the most precipitation "
         f"({wet_cell['Precip mm']:.0f} mm) and **{dry_cell['NASA POWER cell']}** the least "
         f"({dry_cell['Precip mm']:.0f} mm). Treat these as grid-cell climate context, not field "
@@ -408,7 +503,7 @@ def render_crops(data: DashboardData) -> None:
         fig.update_yaxes(range=[0, 100])
         chart(fig, "Top CDL classes inside the field boundary; shares may not sum to 100%.")
 
-    st.info(
+    interpretation(
         "The 2025 mix is 6 soybean fields (1,576.7 ha, 60.7%) and 4 corn fields "
         "(1,021.7 ha, 39.3%). Rotation sequences are stable corn–soybean alternation on most fields; "
         "the 2026 column remains a heuristic, not evidence of intended planting."
@@ -427,7 +522,11 @@ def render_soil(data: DashboardData, fields: pd.DataFrame, basemap: bool) -> Non
     with cols[0]:
         metric("Survey SOC", f"{means['soc_t_ha']:.1f} t C/ha", "OM / 1.724 central estimate, 0–30 cm.")
     with cols[1]:
-        metric("Sensitivity bound", f"{means['soc_low_t_ha']:.1f} t C/ha", "OM / 2.0 bound, not a confidence interval.")
+        metric(
+            "Sensitivity bound",
+            f"{means['soc_low_t_ha']:.1f} t C/ha",
+            "One-sided lower bound from OM ÷ 2.0; not a confidence interval.",
+        )
     with cols[2]:
         metric("Total stock", f"{means['soc_total_t']:,.0f} t C", "Survey stock summed over field area.")
     with cols[3]:
@@ -441,14 +540,22 @@ def render_soil(data: DashboardData, fields: pd.DataFrame, basemap: bool) -> Non
             go.Bar(
                 x=ordered["field_id"],
                 y=ordered["soc_t_ha"],
+                customdata=ordered[["soc_low_t_ha"]].to_numpy(),
                 error_y=dict(
                     type="data",
-                    array=ordered["soc_t_ha"] - ordered["soc_low_t_ha"],
+                    symmetric=False,
+                    array=[0.0] * len(ordered),
+                    arrayminus=(ordered["soc_t_ha"] - ordered["soc_low_t_ha"]).tolist(),
                     color="#555555",
                     thickness=1.2,
+                    width=0,
                 ),
                 marker_color=[CROP_COLORS.get(crop, CROP_COLORS["Unknown"]) for crop in ordered["crop_2025"]],
-                hovertemplate="%{x}<br>%{y:.1f} t C/ha<extra></extra>",
+                hovertemplate=(
+                    "<b>%{x}</b><br>"
+                    "Survey SOC %{y:.1f} t C/ha<br>"
+                    "OM/2.0 lower bound %{customdata[0]:.1f} t C/ha<extra></extra>"
+                ),
             )
         )
         fig.update_layout(
@@ -457,7 +564,11 @@ def render_soil(data: DashboardData, fields: pd.DataFrame, basemap: bool) -> Non
             yaxis_title="Survey SOC (t C/ha), 0–30 cm",
             xaxis_title="",
         )
-        chart(fig, "Bars are the central estimate; whiskers are the OM/2.0 sensitivity bound.")
+        chart(
+            fig,
+            "Bars are the central estimate, colored by 2025 crop (gold = corn, green = soybeans). "
+            "The one-sided lower whisker is the OM/2.0 sensitivity bound, not a confidence interval.",
+        )
     with right:
         st.markdown("#### OM and AWC by field")
         fig = px.scatter(
@@ -465,8 +576,10 @@ def render_soil(data: DashboardData, fields: pd.DataFrame, basemap: bool) -> Non
             x="om_pct",
             y="awc_in",
             size="soc_total_t",
+            size_max=26,
             color="crop_2025",
             hover_name="field_id",
+            custom_data=["soc_t_ha", "soc_total_t"],
             color_discrete_map=CROP_COLORS,
             labels={
                 "om_pct": "Organic matter, 0–30 cm (%)",
@@ -474,10 +587,23 @@ def render_soil(data: DashboardData, fields: pd.DataFrame, basemap: bool) -> Non
                 "crop_2025": "Crop 2025",
             },
         )
-        fig.update_layout(height=390, margin=dict(l=10, r=10, t=10, b=10))
-        chart(fig, "Bubble size is total field carbon stock. Soil water and organic matter are correlated across these map units.")
+        fig.update_traces(
+            marker=dict(line=dict(width=1, color="white")),
+            hovertemplate=(
+                "<b>%{hovertext}</b><br>"
+                "OM %{x:.2f}% · AWC %{y:.2f} in<br>"
+                "Survey SOC %{customdata[0]:.1f} t C/ha<br>"
+                "Field carbon %{customdata[1]:,.0f} t C<extra></extra>"
+            ),
+        )
+        fig.update_layout(height=390, margin=dict(l=10, r=10, t=10, b=10), legend_title="Crop 2025")
+        chart(
+            fig,
+            "Bubble size is total field carbon stock; hover a point for the field ID. Soil water "
+            "and organic matter track map-unit differences across these fields.",
+        )
 
-    st.info(
+    interpretation(
         f"Area-weighted **OM is {means['om_pct']:.2f}%** and **AWC is {means['awc_in']:.2f} in**. "
         f"{soc_interpretation(fields)} "
         "The metric cannot support a carbon-credit, sequestration-rate, or year-over-year change claim."
@@ -571,7 +697,7 @@ def render_soil(data: DashboardData, fields: pd.DataFrame, basemap: bool) -> Non
     field_id = st.selectbox("Field", fields["field_id"].tolist(), key="soil_field")
     field = next(item for item in data.fields if item["field_id"] == field_id)
     soil_map_unit_table(field)
-    field_map(fields, selected=field_id, color_by="Survey SOC", basemap=basemap, height=440)
+    field_map(fields, selected=field_id, color_by="Survey SOC", basemap=basemap, height=520)
 
 
 def render_field_explorer(data: DashboardData, fields: pd.DataFrame, basemap: bool) -> None:
@@ -595,7 +721,7 @@ def render_field_explorer(data: DashboardData, fields: pd.DataFrame, basemap: bo
 
     left, right = st.columns([1.2, 1])
     with left:
-        field_map(fields, selected=field_id, color_by="Crop 2025", basemap=basemap, height=460)
+        field_map(fields, selected=field_id, color_by="Crop 2025", basemap=basemap, height=520)
     with right:
         st.markdown("#### Data status")
         status = pd.DataFrame(
@@ -724,8 +850,11 @@ def main() -> None:
         )
     basemap = st.sidebar.checkbox(
         "Show basemap",
-        value=False,
-        help="Optional external CARTO tiles. Data, polygons, charts, and selectors work without it.",
+        value=True,
+        help=(
+            "CARTO Positron tiles, on by default. Turn this off for a fully offline map; "
+            "field boundaries and labels still render on a blank canvas."
+        ),
     )
 
     try:
@@ -740,8 +869,14 @@ def main() -> None:
         st.stop()
 
     st.sidebar.success(f"{data.backend}")
-    st.sidebar.caption(f"`{data.source_dir}`")
+    generated = str(data.bundle.get("generated_at", ""))[:10]
+    st.sidebar.caption(
+        f"{len(data.fields)} fields · {data.grower['area_ha']:,.1f} ha"
+        + (f" · snapshot {generated}" if generated else "")
+    )
     with st.sidebar.expander("Bundle details"):
+        st.caption("Source directory")
+        st.code(str(data.source_dir), language=None)
         st.write(f"Schema: `{data.bundle['schema_version']}`")
         st.write(f"Generated: `{data.bundle.get('generated_at', 'unknown')}`")
         st.write(f"Fields: `{len(data.fields)}`")

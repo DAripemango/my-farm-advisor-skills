@@ -71,8 +71,9 @@ field SOC   = sum over map units and components of weighted SOC_h
   It starts without live USDA requests or access to the Coder runtime tree.
 - Optional backend: the generated Coder bundle under
   `assignment-4/grower-dashboard/bundle/`. A missing bundle produces a readable error.
-- The map uses pydeck and supports pan, zoom, hover, crop/SOC coloring, and a selected
-  field highlight. The basemap is opt-in, so the default map works offline.
+- The map uses pydeck and supports pan, zoom, hover, crop/SOC coloring, a crop/SOC legend,
+  and a blue selected-field highlight. The basemap is on by default; uncheck
+  **Show basemap** for a fully offline view with the same boundaries and labels.
 - Tests cover the soil formulas, bundle schema, both data backends, map layers, and all
   five Streamlit tabs and selectors.
 

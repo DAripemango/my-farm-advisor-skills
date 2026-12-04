@@ -39,17 +39,34 @@ class MapTests(unittest.TestCase):
 
     def test_crop_layers_cover_every_field_once(self):
         deck = build_deck(self.fields)
-        features = sum(len(layer.data["features"]) for layer in deck.layers)
+        polygon_layers = [
+            layer
+            for layer in deck.layers
+            if isinstance(layer.data, dict) and layer.filled
+        ]
+        features = sum(len(layer.data["features"]) for layer in polygon_layers)
         self.assertEqual(features, 10)
-        self.assertEqual(len(deck.layers), 2)  # corn and soybean
+        self.assertEqual(len(polygon_layers), 2)  # corn and soybean
+        # The first layer is the white halo behind the dark outlines.
+        self.assertFalse(deck.layers[0].filled)
         self.assertEqual(deck.map_style, EMPTY_MAP_STYLE)
 
     def test_soc_layers_and_selected_highlight(self):
         deck = build_deck(self.fields, selected="ia-r4", color_by="Survey SOC")
-        self.assertEqual(len(deck.layers), 5)  # four SOC bins plus highlight
-        self.assertGreaterEqual(len(deck.layers[-1].data["features"]), 1)
-        self.assertEqual(deck.layers[-1].filled, False)
-        self.assertAlmostEqual(deck.initial_view_state.zoom, 13.0)
+        # Halo + four SOC bins + selected highlight + centroid label.
+        self.assertEqual(len(deck.layers), 7)
+        highlights = [
+            layer
+            for layer in deck.layers
+            if isinstance(layer.data, dict)
+            and not layer.filled
+            and len(layer.data["features"]) == 1
+        ]
+        self.assertEqual(len(highlights), 1)
+        self.assertEqual(highlights[0].data["features"][0]["properties"]["field_id"], "ia-r4")
+        self.assertAlmostEqual(deck.initial_view_state.zoom, 13.7, delta=0.5)
+        self.assertAlmostEqual(deck.initial_view_state.latitude, 43.4225, delta=0.01)
+        self.assertAlmostEqual(deck.initial_view_state.longitude, -94.178, delta=0.01)
 
     def test_basemap_is_opt_in(self):
         with_base = build_deck(self.fields, basemap=True)
