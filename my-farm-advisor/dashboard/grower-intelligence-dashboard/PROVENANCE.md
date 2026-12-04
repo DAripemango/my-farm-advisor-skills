@@ -29,6 +29,9 @@ Source and license record for the grower intelligence dashboard.
 - Organic matter to organic carbon: `SOC = OM / 1.724` (van Bemmelen), with a 2.0
   sensitivity bound.
 - Carbon stock: horizon-level `SOC% * bulk density * thickness`, summed over 0-30 cm.
+- SoilGrids comparison: modeled `soc` mean is in hg/cdm3 (numerically about g C/kg),
+  divided by 10 for SOC percent; `bdod` in Mg/m3 is numerically g/cm3. The comparison is
+  computed on the same 0-30 cm layers and labeled modeled, never surveyed.
 
 ## Access record
 

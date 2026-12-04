@@ -70,6 +70,19 @@ class BundleIntegrityTests(unittest.TestCase):
         self.assertEqual(coverage["observed_count"], 3)
         self.assertEqual(len(coverage["missing_fields"]), 7)
 
+    def test_modeled_comparison_is_labeled_and_plausible(self):
+        modeled = [field for field in self.fields if field.get("soil_modeled")]
+        self.assertEqual(sorted(field["field_id"] for field in modeled),
+                         ["ia-r1", "ia-r2", "ia-r3"])
+        for field in modeled:
+            comparison = field["soil_modeled"]
+            self.assertEqual(comparison["source"], "soilgrids_250m_modeled")
+            self.assertIn("comparison only", comparison["note"])
+            self.assertGreater(comparison["soc_stock_t_ha"], 50.0)
+            self.assertLess(comparison["soc_stock_t_ha"], 250.0)
+            self.assertGreater(comparison["om_pct_0_30"], 1.0)
+            self.assertLess(comparison["om_pct_0_30"], 10.0)
+
     def test_rotation_is_heuristic(self):
         for field in self.fields:
             self.assertTrue(field["rotation"]["heuristic"])

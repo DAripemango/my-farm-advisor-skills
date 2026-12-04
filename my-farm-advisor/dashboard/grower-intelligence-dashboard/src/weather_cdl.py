@@ -161,7 +161,13 @@ def load_rotation(csv_path: Path) -> dict[str, dict[str, Any]]:
 
 
 def load_modeled_soil(parquet_path: Path) -> dict[str, dict[str, Any]]:
-    """ISRIC SoilGrids modeled comparison, computed on the same 0-30 cm basis."""
+    """ISRIC SoilGrids modeled comparison, computed on the same 0-30 cm basis.
+
+    The SoilGrids ``soc`` statistic is reported in hg/cdm3, which is numerically
+    about g C/kg at bulk density 1.0; divide by 10 to get SOC percent before the
+    stock formula. ``bdod`` is numerically g/cm3. Both conversions are recorded
+    in the returned note so the comparison can be audited against the survey.
+    """
     if not parquet_path.exists():
         return {}
     frame = pd.read_parquet(parquet_path)
@@ -172,15 +178,18 @@ def load_modeled_soil(parquet_path: Path) -> dict[str, dict[str, Any]]:
         bdod = group[group["band"] == "bdod"].set_index("depth")["mean"]
         if not all(depth in soc.index and depth in bdod.index for depth in thickness):
             continue
+        soc_pct = {depth: float(soc[depth]) / 10.0 for depth in thickness}
         stock = sum(
-            float(soc[depth]) * float(bdod[depth]) * cm
+            soc_pct[depth] * float(bdod[depth]) * cm
             for depth, cm in thickness.items()
         )
-        om_pct = stock / (1.724 * 30.0) * 100.0
+        om_pct = sum(soc_pct[depth] * 1.724 * cm for depth, cm in thickness.items()) / 30.0
         result[str(field_id)] = {
             "source": "soilgrids_250m_modeled",
             "soc_stock_t_ha": round(stock, 1),
             "om_pct_0_30": round(om_pct, 2),
+            "soc_unit_conversion": "mean hg/cdm3 treated as g C/kg, /10 -> SOC %",
+            "bulk_density_unit": "Mg/m3, numerically g/cm3",
             "note": "modeled 250 m grid; comparison only, never surveyed",
         }
     return result

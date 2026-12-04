@@ -56,6 +56,9 @@ field SOC   = sum over map units and components of weighted SOC_h
   independent weather.
 - SSURGO is a soil survey, not a per-field sensor reading. Map units are polygons with
   component percentages, so field values are area-weighted estimates.
+- The SoilGrids 250 m comparison is modeled, not surveyed. Its `soc` statistic is reported
+  in hg/cdm3 (numerically about g C/kg) and is divided by 10 to get SOC percent; `bdod` is
+  numerically g/cm3. Only `ia-r1`, `ia-r2`, and `ia-r3` have this comparison.
 - SOC stock has no time series. It cannot support a sequestration rate, carbon credit,
   or year-over-year change claim.
 - The 2026 crop column is a rotation heuristic, not a planted-crop record.
