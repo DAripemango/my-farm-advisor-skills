@@ -1,0 +1,257 @@
+{
+  "workflow": "eda-field-season",
+  "field_id": "IA_R3",
+  "field_slug": "ia-r3",
+  "crop_source": "USDA CDL year tables (dominant class per field-year)",
+  "sentinel_source": "Sentinel-2 L2A NDVI, SCL-masked",
+  "weather_source": "NASA POWER daily model at field centroid",
+  "gdd": {
+    "base_c": 10.0,
+    "cap_c": 30.0,
+    "start": "03-01"
+  },
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "figures": [
+    {
+      "year": 2021,
+      "crop": "Soybeans",
+      "path": "dashboards/ia-r3_2021_soybeans.png",
+      "caption": "2021 Soybeans (CDL 98.6% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.17 on 20 Mar to 0.89 on 22 Aug to 0.27 on 30 Nov. Season precipitation 638 mm; cumulative GDD 1,960 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+      "checks": {
+        "crop": {
+          "crop": "Soybeans",
+          "pct": 98.62,
+          "classes": 4
+        },
+        "weather": {
+          "season_days": 275,
+          "gdd_total": 1960.39501988,
+          "precip_total_mm": 637.740541501
+        },
+        "ndvi": {
+          "observations_total": 9,
+          "observations_usable": 9,
+          "observations_unusable": 0,
+          "ndvi_min": 0.15900853313985766,
+          "ndvi_max": 0.885861114497885
+        }
+      },
+      "repo_path": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2021_soybeans.png"
+    },
+    {
+      "year": 2022,
+      "crop": "Corn",
+      "path": "dashboards/ia-r3_2022_corn.png",
+      "caption": "2022 Corn (CDL 98.4% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.09 on 27 Mar to 0.63 on 4 Aug to 0.10 on 25 Nov. Season precipitation 510 mm; cumulative GDD 1,898 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+      "checks": {
+        "crop": {
+          "crop": "Corn",
+          "pct": 98.42,
+          "classes": 4
+        },
+        "weather": {
+          "season_days": 275,
+          "gdd_total": 1898.0598403,
+          "precip_total_mm": 509.94054958199996
+        },
+        "ndvi": {
+          "observations_total": 9,
+          "observations_usable": 9,
+          "observations_unusable": 0,
+          "ndvi_min": 0.0931281521668765,
+          "ndvi_max": 0.6331261247788676
+        }
+      },
+      "repo_path": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2022_corn.png"
+    },
+    {
+      "year": 2023,
+      "crop": "Soybeans",
+      "path": "dashboards/ia-r3_2023_soybeans.png",
+      "caption": "2023 Soybeans (CDL 98.4% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.09 on 27 Mar to 0.64 on 22 Aug to 0.09 on 12 Nov. Season precipitation 533 mm; cumulative GDD 1,991 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+      "checks": {
+        "crop": {
+          "crop": "Soybeans",
+          "pct": 98.36,
+          "classes": 3
+        },
+        "weather": {
+          "season_days": 275,
+          "gdd_total": 1991.2748979,
+          "precip_total_mm": 532.500549649
+        },
+        "ndvi": {
+          "observations_total": 9,
+          "observations_usable": 9,
+          "observations_unusable": 0,
+          "ndvi_min": 0.09111689432612222,
+          "ndvi_max": 0.6403696604477427
+        }
+      },
+      "repo_path": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2023_soybeans.png"
+    },
+    {
+      "year": 2024,
+      "crop": "Corn",
+      "path": "dashboards/ia-r3_2024_corn.png",
+      "caption": "2024 Corn (CDL 97.6% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.10 on 1 Mar to 0.59 on 3 Aug to 0.09 on 29 Nov. Season precipitation 889 mm; cumulative GDD 1,838 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+      "checks": {
+        "crop": {
+          "crop": "Corn",
+          "pct": 97.58,
+          "classes": 3
+        },
+        "weather": {
+          "season_days": 275,
+          "gdd_total": 1838.384950355,
+          "precip_total_mm": 888.800047512
+        },
+        "ndvi": {
+          "observations_total": 9,
+          "observations_usable": 9,
+          "observations_unusable": 0,
+          "ndvi_min": 0.08871556491516483,
+          "ndvi_max": 0.5888124278113097
+        }
+      },
+      "repo_path": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2024_corn.png"
+    },
+    {
+      "year": 2025,
+      "crop": "Soybeans",
+      "path": "dashboards/ia-r3_2025_soybeans.png",
+      "caption": "2025 Soybeans (CDL 90.4% of field pixels). 8 usable Sentinel-2 observations (1 scene unusable); NDVI 0.10 on 8 Apr to 0.68 on 26 Aug to 0.09 on 4 Nov. Season precipitation 882 mm; cumulative GDD 1,804 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+      "checks": {
+        "crop": {
+          "crop": "Soybeans",
+          "pct": 90.44,
+          "classes": 3
+        },
+        "weather": {
+          "season_days": 275,
+          "gdd_total": 1803.72494985,
+          "precip_total_mm": 881.540648611
+        },
+        "ndvi": {
+          "observations_total": 9,
+          "observations_usable": 8,
+          "observations_unusable": 1,
+          "ndvi_min": 0.09356972143692359,
+          "ndvi_max": 0.6839901057992825
+        }
+      },
+      "repo_path": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2025_soybeans.png"
+    }
+  ],
+  "input_hashes": {
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_2021_cdl.csv": "7b697a562d5103cd582e587276ef2462ee9fdb693bd429b3f41ac3d3339e9b81",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_2022_cdl.csv": "ecdbfb35f5d9a2979f5624bb994276d81c10b57b177d83499fff56c85312c4b1",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_2023_cdl.csv": "fa1d5f97c38d48d94011b91fc91a7f310fe69d7454cc16fc6a4605b1756dbcb3",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_2024_cdl.csv": "865f100e135fef5245ef1cff5e2f29da6b7f290c42be919e2b293139ec530440",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_2025_cdl.csv": "06dd82f57a05b08c7b828701c7dcb7a1e421929531006c219fd40dafffb1ce2a",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_cdl_2021_2025_full_composition.csv": "d1807f5c9c6a835d7bad1495f2ddb1d574b115e60d66139dacf259cc53bf502c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/boundary/field_boundary.geojson": "f1b7a45ed24fd151a0c7e62a24c3bb8b423dd57168f1f6926202e4f24089c67b",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210320/sentinel_20210320_ndvi.tif": "33b6f970b3e41e20ca8602f3043f7a1bc37a8937d0dd2ca9384eae4a3129e399",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210320/sentinel_20210320_scl_epsg4326.tif": "1ac6ce865bbb7c0c79df55da597ba11d1907d7c203573c73d0412d7ca4ec934c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210401/sentinel_20210401_ndvi.tif": "2a6d4bd03158c69757a4772eca3aad87ee7957075e61b28251e43dfa5d493429",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210401/sentinel_20210401_scl_epsg4326.tif": "8b5c2547a8e763b8040e38eeca712c5741c74595b142730663adab1f253f9d64",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210526/sentinel_20210526_ndvi.tif": "5b38aa975738c4a4c2d6f527d3a082ae188551d3431a1cd597db7c41828a6cbe",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210526/sentinel_20210526_scl_epsg4326.tif": "ef845790b09419b78a050f526822f530fa4d0419e1fd10f63c3524659aaadb3c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210605/sentinel_20210605_ndvi.tif": "fbd47f63275aea14af09349d7eb9749f55935c3cc2c07c5ff4df9f0362142d2b",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210605/sentinel_20210605_scl_epsg4326.tif": "b3181fd976e1d2813959c986fa93b0cd6942256556c678b337a9755a5836f985",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210720/sentinel_20210720_ndvi.tif": "76d1ed0acb11270d3b0a0a16caceab8ac386690cee4e1857e068e557136d7779",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210720/sentinel_20210720_scl_epsg4326.tif": "9843ff1c37ad0d02de77467375116461674ede09994eff79c07b3be8a291e627",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210822/sentinel_20210822_ndvi.tif": "aff2f5f031c93f52249c0dc83a0860f5e2f0f390ac8783cac30e01cac5c73cbe",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210822/sentinel_20210822_scl_epsg4326.tif": "b6c85804ecf592a0fd186b14ec092141c155e85eade21052dacb8c40c9042652",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210901/sentinel_20210901_ndvi.tif": "75f4e0d98b993b92c3e70fedf63ebc2da39c818c52962dfc5792c307b354f759",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20210901/sentinel_20210901_scl_epsg4326.tif": "98af30bb01fa4f6a70641af4be9848ab1f09fef77c9cc887a6e254daf1f47978",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20211026/sentinel_20211026_ndvi.tif": "13791d5c80176ec96c18b4803f483646250512df2929a3a7ea8407ee31ca7f8c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20211026/sentinel_20211026_scl_epsg4326.tif": "af50a1dc259981fc0657e7897ebb671caa9dfcb8bf376f0f24376495d5fd1c4c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20211130/sentinel_20211130_ndvi.tif": "79e8c7a37f581d0a31077bf0226337a7abf2f27d5cc7a1fbd3c2d879836b3858",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2021/sentinel_20211130/sentinel_20211130_scl_epsg4326.tif": "ae787ee270fa0a74c5b9349b06e97746276f652a2e7f94e1ed8541123f720807",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220327/sentinel_20220327_ndvi.tif": "924d2f251ce987e53f6b54577247d68df1eff85520e7c926551a2d4ef31cf3b0",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220327/sentinel_20220327_scl_epsg4326.tif": "6905a1acb0ddaaca554a014a15263b70bd98a3e064e99699a0f9a072ea7cc9b4",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220421/sentinel_20220421_ndvi.tif": "41a270361d01b476b4e98ce5cf24a6b5b1472857644c4ba23c941b0398fd9314",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220421/sentinel_20220421_scl_epsg4326.tif": "d0a06f35f71530380721b4d29592c6d4f59614ef5b0cbe734958b5fb2016758a",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220516/sentinel_20220516_ndvi.tif": "41e99d3c8c67cba512e9107b9e2ff709752ea12142fbf8a2de1cfe0afedfb495",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220516/sentinel_20220516_scl_epsg4326.tif": "32ea3f19a3933a5452c37d97916ab10b2889e14d970a086b6f6dcab464556da3",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220620/sentinel_20220620_ndvi.tif": "ac64b37edea4ae7d639e4a0efdc5d2719596b37127284c150dc30c7bc4b7f330",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220620/sentinel_20220620_scl_epsg4326.tif": "2976b26796b40f6d7e72f2afe5d2815274cb28f248618f210040d81cfed2d95f",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220720/sentinel_20220720_ndvi.tif": "23683f49d5a446612e9671e0c484ecd1c8a19ccdaae9d867b761b0a62588c153",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220720/sentinel_20220720_scl_epsg4326.tif": "3ca2a57403a01f91ef589b8aa4e89a1bd19a91b5dd2d55e640ac05a5b99068c3",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220804/sentinel_20220804_ndvi.tif": "92edc3e0558327a54b8951faeaf5c2e10752847d315082397a4666a8a39f1b2d",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220804/sentinel_20220804_scl_epsg4326.tif": "9ea100c6371d609be419e2abf804defa75ae85b089f29b7cee08574262525d5c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220908/sentinel_20220908_ndvi.tif": "29c949cd8eff924f96ef82d13329c653474c94d2d74cee9d366c63c2d23c4956",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20220908/sentinel_20220908_scl_epsg4326.tif": "252184458e7a7e4c5eebf7e9b4cff61788106d36519bebbb99fbc3569faa49bc",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20221023/sentinel_20221023_ndvi.tif": "6f925b208d9628ba2ca36c08f3c3dfa3df8bf351eaac801aa3a16525be05b0aa",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20221023/sentinel_20221023_scl_epsg4326.tif": "1d12a4e523c70c5ab2f7469153c81c78f433ea95b676b94215c4cb422da0c1fb",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20221125/sentinel_20221125_ndvi.tif": "cee630e46533cf9cdb44001afd3e941bfa903dd70f9fbaf518dcc4b75a97481e",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2022/sentinel_20221125/sentinel_20221125_scl_epsg4326.tif": "d2ac1de3289065e1ba8d7c2a57f51f4a1a0e7b7c418afe11ed40c8671b7c697a",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230327/sentinel_20230327_ndvi.tif": "104e9b40fbba0e567a82df730c76abb9bdbc0f56e90903d0f93e9677e3da4f7c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230327/sentinel_20230327_scl_epsg4326.tif": "1ac300a069a4d9ec1c87e6bc51fe5de1be7d9699177912bb1d8fb373042f02ec",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230406/sentinel_20230406_ndvi.tif": "d2beb41853812f637603fb484c0dde99afbb0f1c7aa7558159a8d140dae54ec6",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230406/sentinel_20230406_scl_epsg4326.tif": "bdd3bdbde346713e5e70f9787ab033fabcc9a576003a936df81588270bebea6a",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230504/sentinel_20230504_ndvi.tif": "9e62f9259695befdea931e69fd06b00ca8f624e9906ac63f080ae83b592f8a5c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230504/sentinel_20230504_scl_epsg4326.tif": "926db41de1e02545c1f6177847c2f1f0ce945ff556af8b8b588fa5264accd21a",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230620/sentinel_20230620_ndvi.tif": "3685b99c9d4be72b3085586c064e15b455e16842ba8c840ccabd022f82506a1b",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230620/sentinel_20230620_scl_epsg4326.tif": "476681007527d13da1e89067e4cc4309636c2ddeab43404bccc9a28c785d2102",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230710/sentinel_20230710_ndvi.tif": "dd566d65f541e7d14548ed464d97112487f6cd564487bbeb0f2eef775d4f41f3",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230710/sentinel_20230710_scl_epsg4326.tif": "9812b0cbda06bda5884c107e9501d76847d783c128adcc77f714316a31813c27",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230822/sentinel_20230822_ndvi.tif": "6a5740d8ef08825cddaee75f51202514b9172df1bed9907b7e321b711f1658e0",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230822/sentinel_20230822_scl_epsg4326.tif": "dc2bd5e890daae136266b106e0694dc6b2b054740a4eb1289fb4d44a900f89ef",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230908/sentinel_20230908_ndvi.tif": "626a1fcbc031c7ea7fdd4215785fd3a9733e130dfdfffceadb568405b91f9595",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20230908/sentinel_20230908_scl_epsg4326.tif": "b536095ed5a277ed431b6608779348b4ab12de8040620128ee6a240cbc9d3a58",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20231021/sentinel_20231021_ndvi.tif": "53fd7eb170ddad5d2ba58eebc6b61539121ee29036babbb640fef76ad137e435",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20231021/sentinel_20231021_scl_epsg4326.tif": "6ac77833113b0e230be04566a908c2c4f446dfe925f59adc7382f358714914e4",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20231112/sentinel_20231112_ndvi.tif": "e1467b3c77a70ce45a0c4bb1a47c95199a4dbb9f3fd23c192039969dd8c45242",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2023/sentinel_20231112/sentinel_20231112_scl_epsg4326.tif": "896e4f3b23ba7b87bbc7871c1b279480a7042a3d6ab365c3a1a737c3dfcfabd0",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240301/sentinel_20240301_ndvi.tif": "8c0a0c143e1ba6cd317139d8adc54c6a90a63cda7cea3603202062373c909e67",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240301/sentinel_20240301_scl_epsg4326.tif": "562f4b17c43750b5a5388f681bb5915b3209e0db991e0e2bf1ea66723016b6f0",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240415/sentinel_20240415_ndvi.tif": "213215055caa7fe00d8a963a22d678e3bf330dae094298bd9304a98d0772aaab",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240415/sentinel_20240415_scl_epsg4326.tif": "76059a492576a569d8529d2490438867a965479c8613b3553b3d08a808866736",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240518/sentinel_20240518_ndvi.tif": "525f53973275752db6dce68563e6af440e531ecafb39d44011c25f677add9ebb",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240518/sentinel_20240518_scl_epsg4326.tif": "07892ba2a06e0229d23cbf87fce0c78602dc4cf8df8b064026075af36ceb1cfa",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240614/sentinel_20240614_ndvi.tif": "c7b50c75f640d5c4fb70d551aa8f281d21b1b804d29e8a1e972ef6407899814e",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240614/sentinel_20240614_scl_epsg4326.tif": "716d6f082f69cea8d09e75906317b203b60028c062e330210df984e31db51e5f",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240712/sentinel_20240712_ndvi.tif": "f591154f818af5d38dc0ceb08add9a437a36dace294f39647c743ee3a99de48f",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240712/sentinel_20240712_scl_epsg4326.tif": "12a72e0685a910283f16a580642c108c52ffb64514e9d3a0ea696a90b8d73aec",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240803/sentinel_20240803_ndvi.tif": "f496fcfc1cf401684af516c3dd757cbae5f1859ce186d0db833638eec3bf8129",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240803/sentinel_20240803_scl_epsg4326.tif": "08927bd275bd6bf47b990251541e433cb4d0fe4ecdefdd738bd4992ef6041790",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240902/sentinel_20240902_ndvi.tif": "e4f32ee283f33df68e0752053fe84ccb33ebaffec5f18a7536af5ef76c8fe284",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20240902/sentinel_20240902_scl_epsg4326.tif": "882292b3134b1fc0fe1700c0d4300a656f83cffd60452b10b9aa86e0e7ccd957",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20241005/sentinel_20241005_ndvi.tif": "a234bef191d83b97c39f0fd3fe55cf901127d9b34d2f5c613d2d2df30adc0977",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20241005/sentinel_20241005_scl_epsg4326.tif": "ca579af59803c1f8b1c7bfe8f85f03492ddf69989c8d05b5310d0e459271a42b",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20241129/sentinel_20241129_ndvi.tif": "74166d20fd863f44328535179bcef0165ea574c94585a8cef96a8a2d6b59f7aa",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2024/sentinel_20241129/sentinel_20241129_scl_epsg4326.tif": "efc2972ed97b0edad1bc39d891ae31dc2eee790b59726bf310c0707a7ce130a1",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250306/sentinel_20250306_ndvi.tif": "354d41a41ef25a1a5c0515ae596cea104e182ff3dd043b159a12f255381a95c2",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250306/sentinel_20250306_scl_epsg4326.tif": "4bb8b057ff067b3686b229c2e75cb497869368ea19648159903b3dfc325cf35c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250408/sentinel_20250408_ndvi.tif": "4659126fa60cc76239713323574d6cf41c3dbe93c1280748ef9ee43ab5235b94",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250408/sentinel_20250408_scl_epsg4326.tif": "378ee40e9ce1700cfd266ad984775cd7b6077eefb1edc9e39c465e06377c3a9b",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250510/sentinel_20250510_ndvi.tif": "73fbb88107966c7ebf0d440d4159ac8347be5bfc2577f1b4971305da57e52de7",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250510/sentinel_20250510_scl_epsg4326.tif": "518164406c9bc5d4f955c60f5989888df17d25928a87018623301b7476fb92c2",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250619/sentinel_20250619_ndvi.tif": "1f845a96c6bd98809f2f8134481b289ec1165533403ba432aae0b4dbea807a2a",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250619/sentinel_20250619_scl_epsg4326.tif": "05b6e677edfa7dee6ce6c4071e02c29d3120ca44637ffc04327c8899fecfb119",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250714/sentinel_20250714_ndvi.tif": "6d628ff0cc82c30b78d8fc8325bb2c68d5b09e9abdb9303e9187ec85a12f64cd",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250714/sentinel_20250714_scl_epsg4326.tif": "444eda7839bfc429591f098f3c87cd2940a61e58fbe1c6351fcc26d5b3ddb2c8",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250826/sentinel_20250826_ndvi.tif": "f9364244ed6863ceb3cd39e02c3d35f4faffe3fe77f0925981e5736e471c3755",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250826/sentinel_20250826_scl_epsg4326.tif": "cac860139788a719f06bed68ec23229aead6bcd180af74f86285a2f627644e32",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250927/sentinel_20250927_ndvi.tif": "52219e2d61074802d1c46ffc113d1f7e565d143e0ad906dcc59d66a91001ae92",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20250927/sentinel_20250927_scl_epsg4326.tif": "62062b9682ba543372c535a8a1a533eaa366194e5f85ac77d5274c147279b621",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20251010/sentinel_20251010_ndvi.tif": "fca70fd3c5ea390bf7ab6b4e47965c9fd54de2289db6e86b71f4a514ca2e0752",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20251010/sentinel_20251010_scl_epsg4326.tif": "2e232f971b5efb92261923da0d35939db994e1505464308a05022bd4af120b09",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20251104/sentinel_20251104_ndvi.tif": "4f18e3731fd96d8923a8da9e94815ee4840be0e8f3da1b3067f02397b5020f77",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/2025/sentinel_20251104/sentinel_20251104_scl_epsg4326.tif": "8a706d13737af4e095d59c0d21c43ca59296f81f66c471e4bc6b6b29e2a2f29a",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/satellite/sentinel/manifest.json": "086fe0df6f846bbe7f6c74e389c8fbaa663ff8c8c45cce25cf7bae30184c089c",
+    "data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/fields/ia-r3/weather/daily_weather.csv": "c6bbbad211dfaf45774408f99cbcc042f596e18f7f9098e08923663bc62cc11f"
+  },
+  "published": {
+    "captions": "my-farm-advisor/eda/eda-field-season/report/captions.json",
+    "dashboards": "my-farm-advisor/eda/eda-field-season/report/dashboards"
+  }
+}
