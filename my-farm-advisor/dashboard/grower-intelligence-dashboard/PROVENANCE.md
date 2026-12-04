@@ -7,7 +7,7 @@ Source and license record for the grower intelligence dashboard.
 | Item | Origin |
 | --- | --- |
 | Dashboard code, docs, tests | Original work for the Assignment 4 final project, built on the My Farm Advisor skill conventions |
-| Demo bundle under `examples/iowa-grower/output/` | Generated from the runtime data listed below; not yet committed |
+| Demo bundle under `examples/iowa-grower/output/` | Generated from the runtime data listed below and committed after Phase 1 audit approval; paths sanitized |
 
 ## Data sources
 
@@ -39,6 +39,8 @@ Source and license record for the grower intelligence dashboard.
 | --- | --- |
 | 2026-12-04 | Read-only SSURGO audit of all ten Iowa fields; 10/10 fields fully covered |
 | 2026-12-04 | Phase 0 scaffold created on `final-project` from `assignment-3` |
+| 2026-12-04 | Phase 1 audit approved; demo bundle frozen under `examples/iowa-grower/output/` with sanitized provenance paths |
+| 2026-12-04 | Phase 2 five-tab Streamlit app built and smoke-tested on the bundled and runtime backends |
 
 Per-build access timestamps, query hashes, response hashes, and package versions are
 written to `provenance.json` next to the generated bundle.

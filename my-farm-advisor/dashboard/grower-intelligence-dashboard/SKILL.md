@@ -35,7 +35,8 @@ For soil source routing, use the [soil index](../../soil/INDEX.md).
 ## Current scope
 
 Assignment 4 final project, Iowa grower `ia-assignment-grower` (10 fields, 2,598.4 ha).
-Phase 1 builds the validated dataset bundle only; the Streamlit interface is a later phase.
+The validated bundle and the five-tab Streamlit app live in `app/`; the default backend is
+the checked-in demo bundle, with the Coder runtime bundle available from the sidebar.
 
 ## Hard rules
 

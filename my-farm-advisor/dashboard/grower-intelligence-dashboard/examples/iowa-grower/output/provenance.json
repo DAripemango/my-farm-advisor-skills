@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-04T17:56:46Z",
+  "command": "python src/build_bundle.py",
+  "packages": {
+    "python": "3.14.4",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "geopandas": "1.2.0",
+    "shapely": "2.2.0",
+    "rasterio": "1.5.2"
+  },
+  "inputs": [
+    {
+      "name": "boundary",
+      "path": "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/boundary/field_boundaries.geojson",
+      "bytes": 56895,
+      "sha256": "3fda90f143ecf66bcf3398ced6a7b3fda87cff5f87f8b16c5ecef1de7743ef70"
+    },
+    {
+      "name": "weather",
+      "path": "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_weather_2021_2025.csv",
+      "bytes": 2190338,
+      "sha256": "f0bba5330eab10eb5d5dc94802020ada57146c05410c2d5051141c0f6fceed5e"
+    },
+    {
+      "name": "cdl",
+      "path": "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_cdl_2021_2025_full_composition.csv",
+      "bytes": 5665,
+      "sha256": "d1807f5c9c6a835d7bad1495f2ddb1d574b115e60d66139dacf259cc53bf502c"
+    },
+    {
+      "name": "rotation",
+      "path": "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/derived/tables/ia_assignment_grower_iowa_crop_rotation.csv",
+      "bytes": 2394,
+      "sha256": "14944d7c53aed529b44de112466f17284adc2ff0c8b517fef1029ea4ffb46303"
+    },
+    {
+      "name": "soilgrids",
+      "path": "${DATA_PIPELINE_DATA_ROOT}/data-pipeline/shared/soilgrids/tables/soilgrids_field_stats.parquet",
+      "bytes": 16040,
+      "sha256": "96498dcaacab8943c66b318a70d08d8c73b59ec15282aa7aeb8890b8e4f651d9"
+    }
+  ],
+  "sda": [
+    {
+      "field_id": "ia-r1",
+      "accessed_at": "2026-12-04T17:46:37Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "cda2246d07519330c7ce72487d5d82b02ddeeaf9a96ffc5e30d60392986bb3c2",
+        "horizons": "cb03409027bd2ae2d1f8cc8518b581eb09deb2e2e4d615f9b8b91c1a3877b1b2",
+        "polygons": "c60446bfaf9f69e52558997798f6f24514e6415424438447fe835e2a446d1473"
+      },
+      "response_hashes": {
+        "mukeys": "e5b030f7104ea286a23479358ea9c2e6b109b5f1428eacae64c8ec71d095ebff",
+        "horizons": "1631eba9e28ef60581bfb1d77c2bf5c88155762979562605698906bf4e329ae6",
+        "polygons": "256aeeae1b80e60fa346f88053f160ba295e94c575a4dc9de94ab5834cdefbf2"
+      }
+    },
+    {
+      "field_id": "ia-r2",
+      "accessed_at": "2026-12-04T17:47:03Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "c3fdadcc69019aaaea354a7ec94b5f9d0faf9270a058ea06e6180a1820c908f4",
+        "horizons": "1b60205e08a79e82ca97bb0c8ad8731d80478e6acfdb424434d9c98171471cc7",
+        "polygons": "c8d3fb3d88d6b8b862037d2a5ece3c73f3cd58e67e90b88f03184449df3544b4"
+      },
+      "response_hashes": {
+        "mukeys": "20a6a699120c11defbe19a2f99807e655909969cc06878f2b73a8f6cabda015f",
+        "horizons": "1fec3bf7ba4ba5d67daa6ab4dccae0059b5d6c729be0a886b560342dedf6e23f",
+        "polygons": "6a7df58d906cc88d07d4a181eff5cca065b1e89acb52c5b7332c6a8f24327c9f"
+      }
+    },
+    {
+      "field_id": "ia-r3",
+      "accessed_at": "2026-12-04T17:47:08Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "8dbe3a739b7dd051a7cf73b3154e436de7f386b265faba35465288f8314582d3",
+        "horizons": "d161e136412b85e8c0bc3a8d0f0d8c756eae8f3374a0191ffa6cd45e0d758204",
+        "polygons": "3c2cf63a3759cde35865f3e0ffe13c5818be07779c767337829f67ef9ac73a20"
+      },
+      "response_hashes": {
+        "mukeys": "25a752fc05f7b8d6dab613e13ea4c6b691ddf0aab7a38666ba36d5348912a774",
+        "horizons": "957326d220a824d66026fcb98572ea880747ff5dcb2027ba375fa24d45afc613",
+        "polygons": "7fed25f7a089bc371eaff34e956065707a7dbac8f6fdc46bde2786d792067f0b"
+      }
+    },
+    {
+      "field_id": "ia-r4",
+      "accessed_at": "2026-12-04T17:47:22Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "a5623cabc09a05dd6ac3ad2291bcf61e95ea31f4ed71f58c6a13c5d53f6f4a1a",
+        "horizons": "088548a03e64c672b09a850f279c2ca0da190f3eeafe3266bf192d297efadc43",
+        "polygons": "0175d0c26af03dd7c1d8865b62e6bd6eeb361dcebd4caa31d83fe4d04733467b"
+      },
+      "response_hashes": {
+        "mukeys": "4c531ee4b997f9a8ac66d7e0688d68d4839c028ae7508771f2177598da54565f",
+        "horizons": "e7dc523c6e7b9b214f21aadf84eb8199783d5e98e9e4dd736b30424ff92c3231",
+        "polygons": "c8cb9b9dd9f3d16cfb8a8ba6d14d07ee574c68000b3d1a4dc70503aa804e7a99"
+      }
+    },
+    {
+      "field_id": "ia-r5",
+      "accessed_at": "2026-12-04T17:47:27Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "57d3745ac432da25965e2620414249a74e0dd8d81d8da030d78a2977dc542cd0",
+        "horizons": "8b7ef03eb27c5f471fb4cc2bb1aaa65938044f0a0af28b642ae98b81e25d6d49",
+        "polygons": "8c067fccaf09ee0e584093a30ce3af71f130d5774400c90f4f2890d9015a5747"
+      },
+      "response_hashes": {
+        "mukeys": "2abd2dbcaa464e08ca120166b02a76a3dfcacafb3519d0b2a3842df6100ca672",
+        "horizons": "36287244c067579f66ccf7c6813687afbb8487fceb692fd2d1b4b8aca21e9b6b",
+        "polygons": "b0cb8686650120954cbb55ede91a438a1728f1fdf2dc415653607b6f13285ae9"
+      }
+    },
+    {
+      "field_id": "ia-r6",
+      "accessed_at": "2026-12-04T17:47:32Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "f89673c3341a8e3a9b75a3970c8d99c7a5d00854352f488b232d52de6bcea533",
+        "horizons": "75f0317c097fe4fd79500970a4ed6a159df82eda33048ee24de3190b7c17dcb3",
+        "polygons": "0bd83d770d55bfe708ec41ebb0acb7034118086558a4e3bcb236d5c0022be52f"
+      },
+      "response_hashes": {
+        "mukeys": "df3b7ba14846e496220d005ffa200cb0c233ee813d7dfb9b6c631ea45a4602a2",
+        "horizons": "52864b2b31dafbfed166d8ca67f54a81f100bffe518bf3f86281c3387ae1d92d",
+        "polygons": "f5a7d2b6704b6dac682680e08f5bed30cf0db1713d19f66678d8d26672ae5dec"
+      }
+    },
+    {
+      "field_id": "ia-r7",
+      "accessed_at": "2026-12-04T17:47:37Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "7ce08dad28e87112d94a2a468afb580f6094cbc4f16c0598bcde496d9e0c782c",
+        "horizons": "fec86b9969da64ac32642ffb1c572dcf840e8deab983733fdd78dc5549df80e8",
+        "polygons": "0fad8d16cfd22ba5da876b409d4a08d32a527479ffefef4de1a6d565e47f453f"
+      },
+      "response_hashes": {
+        "mukeys": "7abc16be0a95c86759f569216b421d930d6fc6cbdc4dec808205004e922ab9c6",
+        "horizons": "3f84b436a7affaa137229faaaf512699d167d1139068619c43f261a5a7d4a505",
+        "polygons": "2acd3736b8116840218f152d87a53bb4d03ac88c61a735980eb534a632844d3d"
+      }
+    },
+    {
+      "field_id": "ia-r8",
+      "accessed_at": "2026-12-04T17:47:42Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "12937c4a8b43d9ad7d7dbf6cced874978356de1369fed29b92b2a2d737f55144",
+        "horizons": "59cfaa815546744251653de0534aab986630d77b99bd91b9ba479b79b1a606e5",
+        "polygons": "06b91b2387c3c550ca3ca1bb39f96daeaed9a45cb5d094fcf8aee07e7fca603a"
+      },
+      "response_hashes": {
+        "mukeys": "6d55b01cec442aa885206c48dd3142741dfc95b17bb22083cf6f86093ef6d613",
+        "horizons": "68f7e13c681c3b50430d79691269a86c032ac54216945fc31766c5b9af5278a0",
+        "polygons": "6534e2b6e956b3c9c0696f7ee2341113e92d0ca78066a46755b7c9c775e59cbf"
+      }
+    },
+    {
+      "field_id": "ia-r9",
+      "accessed_at": "2026-12-04T17:47:45Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "4280143f51d552b06d9fb856eb662cf64dfddcd0c85be36b0c44bb6c3d3f93fa",
+        "horizons": "6c5c202211a8d99d6a43c748662b88f354f2670adab60be50433104d81ae91c4",
+        "polygons": "316d88a45523c8c8d90294f4fbd65a307c322edb0c365231785a187cbec32952"
+      },
+      "response_hashes": {
+        "mukeys": "a0d917d0a3af87ae637b46b7bfc4d039d5d5b118c960bc1af535c9c0cc9c9c30",
+        "horizons": "e8c3ab954f55dfc7bccdfe54fad918b8a061cc75cc85b48338a0010b27894d67",
+        "polygons": "09fe9012d14b9b76de8adf2804711e105e10e6c3467ed660cec5107b363936fc"
+      }
+    },
+    {
+      "field_id": "ia-r10",
+      "accessed_at": "2026-12-04T17:47:51Z",
+      "from_cache": true,
+      "query_hashes": {
+        "mukeys": "7518aad3f4fe1c48e5992c73b84458a00cc5bf99fbc9199d9cdd8b817af97156",
+        "horizons": "e10852b2fd4c252f0764d2d1aa43a924ff89a15d71cd84f8fb56964b5dc625ed",
+        "polygons": "bbb11432f0559791b8eab4c73b49c998db86bcf69a54d9a6fef002d73962045d"
+      },
+      "response_hashes": {
+        "mukeys": "65d1c6b083f65a64662f7fd6329f1969cca48149cae4a393f4b8c711480513f8",
+        "horizons": "e8d4fe00700c3c910f5bbcf0a01e43d0638c91ca27fd7c780d9d900fcc1aa833",
+        "polygons": "2b4fce7300b36b83c1010dad6f8f8b1fe8f288f2fd5c7682320c439d7babcaa8"
+      }
+    }
+  ],
+  "weather_within_cell_max_std": 0.0,
+  "note": "SDA query and response hashes are per field; cache lives under assignment-4/grower-dashboard/cache/ssurgo/.",
+  "demo_copy": {
+    "sanitized_paths": true,
+    "note": "Runtime path prefix replaced with ${DATA_PIPELINE_DATA_ROOT} for the checked-in demo bundle."
+  }
+}

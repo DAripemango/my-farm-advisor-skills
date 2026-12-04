@@ -1,32 +1,43 @@
-# Build Guide
+# Build and Run Guide
 
-Reproducible path from canonical runtime data to the validated grower bundle.
+Reproducible path from canonical runtime data to the validated bundle and the
+Streamlit dashboard.
 
-## Environment
+## Environments
 
-Build-time dependencies (geospatial) are already present in the data-pipeline venv.
-The dashboard application will use a separate venv in a later phase; do not add
-Streamlit, pydeck, or Plotly here.
+Two separate environments. Do not add Streamlit to the data-pipeline build venv.
 
 ```bash
-PY=~/my-farm-advisor-runtime/data-pipeline/.venv/bin/python
+# Geospatial bundle build
+BUILD_PY=~/my-farm-advisor-runtime/data-pipeline/.venv/bin/python
+
+# Dashboard application and dashboard tests
+APP_ENV=~/my-farm-advisor-runtime/assignment-4/grower-dashboard/.venv-app
+APP_PY=$APP_ENV/bin/python
 ROOT=~/my-farm-advisor-runtime/assignment-4/grower-dashboard
 ```
 
-## Build the bundle
+Create the application environment once:
+
+```bash
+python3 -m venv "$APP_ENV"
+"$APP_ENV/bin/pip" install -r requirements-app.txt
+```
+
+## Build the bundle (optional runtime backend)
 
 Run from this skill directory:
 
 ```bash
-$PY src/build_bundle.py
+$BUILD_PY src/build_bundle.py
 ```
 
 Optional flags:
 
 ```bash
-$PY src/build_bundle.py --runtime ~/my-farm-advisor-runtime --out ~/my-farm-advisor-runtime/assignment-4/grower-dashboard
-$PY src/build_bundle.py --check          # rebuild and compare against the existing bundle
-$PY src/build_bundle.py --no-cache       # ignore the SDA cache (network required)
+$BUILD_PY src/build_bundle.py --runtime ~/my-farm-advisor-runtime --out ~/my-farm-advisor-runtime/assignment-4/grower-dashboard
+$BUILD_PY src/build_bundle.py --check          # rebuild and compare with the existing bundle
+$BUILD_PY src/build_bundle.py --no-cache       # ignore the SDA cache (network required)
 ```
 
 Outputs:
@@ -41,14 +52,42 @@ ${DATA_PIPELINE_DATA_ROOT}/assignment-4/grower-dashboard/bundle/
 └── bundle_audit.md
 ```
 
-## Validate
+The default app backend does **not** need this build. It reads the checked-in
+demo bundle under `examples/iowa-grower/output/`.
+
+## Run the dashboard
+
+From this skill directory:
 
 ```bash
-$PY -m unittest discover -s tests -v
+$APP_PY -m streamlit run app/app.py --server.port 8501 --server.address 0.0.0.0
 ```
 
-The soil gate is part of the build: `bundle_audit.md` records all seven checks with
-PASS/FAIL and measured values. A failed check aborts the build.
+Open `http://localhost:8501` in Coder. The default **Bundled demo data** backend
+starts without live USDA requests or access to the Coder runtime tree.
+
+To use the runtime backend, choose **Coder runtime data** in the sidebar and
+point **Runtime root** at the directory containing `assignment-4/` (by default
+`~/my-farm-advisor-runtime`, or `DATA_PIPELINE_DATA_ROOT`).
+
+The optional **Show basemap** checkbox loads CARTO tiles. With it off, the map uses a
+self-contained empty style, so boundaries, charts, selectors, and all five tabs work with
+no external tile requests.
+
+## Validate
+
+Run the dashboard tests with the application environment:
+
+```bash
+$APP_PY -m unittest discover -s tests -v
+```
+
+The suite covers the pure soil calculations, bundle schema and coverage,
+modeled-soil units, data loading for both backends, pydeck map layers, and
+Streamlit smoke tests across all five tabs and selectors.
+
+The soil gate is part of the build: `bundle_audit.md` records all seven checks
+with PASS/FAIL and measured values. A failed check aborts the build.
 
 ## Data inputs (read-only)
 
@@ -65,18 +104,22 @@ ${DATA_PIPELINE_DATA_ROOT}/data-pipeline/growers/ia-assignment-grower/farms/ia-a
     └── ia_assignment_grower_iowa_weather_2021_2025.csv
 ```
 
-Soil is fetched from USDA SDA at build time and cached under
-`.../assignment-4/grower-dashboard/cache/ssurgo/`.
+Soil is fetched from USDA SDA at build time and cached in runtime under
+`.../assignment-4/grower-dashboard/cache/ssurgo/`. Raw data and caches never
+enter Git.
 
-## Freeze the demo bundle
+## Demo bundle
 
-After the bundle audit is approved:
+The approved Phase 1 audit is checked in under `examples/iowa-grower/output/`:
 
-```bash
-cp "$ROOT/bundle/dashboard_bundle.json" examples/iowa-grower/output/
-cp "$ROOT/bundle/weather_cells_daily.parquet" examples/iowa-grower/output/
-cp "$ROOT/bundle/ndvi_scenes.parquet" examples/iowa-grower/output/
-cp "$ROOT/bundle/provenance.json" examples/iowa-grower/output/
+```text
+dashboard_bundle.json
+weather_cells_daily.parquet
+ndvi_scenes.parquet
+provenance.json
+bundle_audit.md
 ```
 
-No raster, raw weather CSV, or multi-megabyte report is copied into the repository.
+The demo provenance replaces the absolute runtime prefix with
+`${DATA_PIPELINE_DATA_ROOT}`. No raster, raw weather CSV, SDA cache, or
+multi-megabyte report is copied into the repository.

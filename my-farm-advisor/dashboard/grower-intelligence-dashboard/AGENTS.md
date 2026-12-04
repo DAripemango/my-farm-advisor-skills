@@ -27,8 +27,12 @@ Read [`GUIDE.md`](GUIDE.md) and [`DASHBOARD_INFO.md`](DASHBOARD_INFO.md), then
   `.../growers/ia-assignment-grower/farms/ia-assignment-grower-iowa/`.
 - Generated outputs go under
   `${DATA_PIPELINE_DATA_ROOT}/assignment-4/grower-dashboard/`.
-- Only the small deterministic bundle may be copied into `examples/iowa-grower/output/`,
-  and only after the bundle audit is approved.
+- Use the separate application venv under
+  `${DATA_PIPELINE_DATA_ROOT}/assignment-4/grower-dashboard/.venv-app`; do not add
+  Streamlit to the data-pipeline build environment.
+- The approved deterministic demo bundle is committed under
+  `examples/iowa-grower/output/`. Keep raw data, SDA caches, rasters, and the app venv
+  out of Git.
 
 ## Hard rules
 
