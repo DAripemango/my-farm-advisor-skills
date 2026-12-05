@@ -43,6 +43,7 @@ Source and license record for the grower intelligence dashboard.
 | 2026-12-04 | Phase 1 audit approved; demo bundle frozen under `examples/iowa-grower/output/` with sanitized provenance paths |
 | 2026-12-04 | Phase 2 five-tab Streamlit app built and smoke-tested on the bundled and runtime backends |
 | 2026-12-05 | Phase 3 documentation completed; eight screenshots captured from the bundled app and committed under the permitted example output directory |
+| 2026-12-05 | Deployment readiness: root `requirements.txt` and `.streamlit/config.toml` added; Python 3.12 root-entrypoint smoke test passed; no public deployment created |
 
 Per-build access timestamps, query hashes, response hashes, and package versions are
 written to `provenance.json` next to the generated bundle.

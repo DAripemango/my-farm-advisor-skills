@@ -1,0 +1,15 @@
+# Streamlit runtime configuration for deployments launched from the repository
+# root (including Streamlit Community Cloud). Keep the theme in sync with
+# my-farm-advisor/dashboard/grower-intelligence-dashboard/.streamlit/config.toml.
+[theme]
+primaryColor = "#2E7D32"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F1EA"
+textColor = "#1C1C1C"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

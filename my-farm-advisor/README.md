@@ -314,7 +314,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-app.txt
 
 Metric formulas, coverage limits, farmer/agronomist decisions, AI usage, and the
 grading-requirement matrix are in
-[`DASHBOARD_INFO.md`](dashboard/grower-intelligence-dashboard/DASHBOARD_INFO.md).
+[`DASHBOARD_INFO.md`](dashboard/grower-intelligence-dashboard/DASHBOARD_INFO.md). The app is
+deployment-ready for Streamlit Community Cloud from the repository root; exact repository,
+branch, entrypoint, and dependency-file settings are in the dashboard
+[`README.md`](dashboard/grower-intelligence-dashboard/README.md#deploy-to-streamlit-community-cloud).
 
 ## Typical Workflow
 

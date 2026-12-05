@@ -5,11 +5,11 @@ boundaries, survey-estimated SSURGO soil properties, NASA POWER weather, Sentine
 NDVI, and USDA CDL crop history into one reproducible bundle — and states where the
 evidence stops.
 
-**Status:** Phase 3 complete. The dashboard runs on the committed demo bundle with no
-runtime-data dependency; the Coder runtime bundle is an optional backend. All seven soil
-gates pass, the 65-test suite passes, and the repository validator passes. Deployment to
-Streamlit Community Cloud, branch merges, and the final pull request are intentionally
-out of scope for this phase.
+**Status:** Deployment-ready for Streamlit Community Cloud, not yet deployed. The dashboard
+runs on the committed demo bundle with no runtime-data dependency; the Coder runtime bundle
+is an optional backend. All seven soil gates pass, the 65-test suite passes, and the
+repository validator passes. The Cloud app has not been created, and branch merge and the
+final pull request remain pending.
 
 - **Run it:** [Install and run](#install-and-run)
 - **Understand the numbers:** [`DASHBOARD_INFO.md`](DASHBOARD_INFO.md)
@@ -159,6 +159,60 @@ python3 -m venv "$APP_ENV"
 To use the generated bundle instead, choose **Coder runtime data** in the sidebar and set
 **Runtime root** to the directory containing `assignment-4/` (default
 `~/my-farm-advisor-runtime` or `DATA_PIPELINE_DATA_ROOT`).
+
+## Deploy to Streamlit Community Cloud
+
+The repository is prepared for `share.streamlit.io`, but the app has **not been deployed**
+and no public URL is claimed. Cloud runs from the repository root, so it installs the
+root-level [`requirements.txt`](../../../requirements.txt), not the dashboard-local
+`requirements-app.txt`.
+
+| Setting | Value |
+| --- | --- |
+| Repository | `DAripemango/my-farm-advisor-skills` |
+| Branch | `final-project` |
+| Main file path | `my-farm-advisor/dashboard/grower-intelligence-dashboard/app/app.py` |
+| Python version | `3.12` |
+| Requirements | Repository-root `requirements.txt` (auto-detected) |
+| Secrets | None |
+| Data backend | Bundled demo data (default) |
+
+The root `requirements.txt` contains only the verified application pins. There was no
+existing root-level Python dependency file to merge, and the data-pipeline
+`requirements.txt` remains scoped to the build environment. Root `.streamlit/config.toml`
+mirrors the dashboard theme so the Cloud app keeps the same colors.
+
+### Deploy steps
+
+1. Sign in at <https://share.streamlit.io> with GitHub.
+2. Authorize Streamlit for GitHub if prompted, and grant it read access to
+   `DAripemango/my-farm-advisor-skills` when the repository is private.
+3. Choose **Create app** → **Deploy a public app from GitHub**.
+4. Enter the repository, branch, and main file path from the table above.
+5. Choose an app subdomain; it must be globally unique. Do not reuse or announce a URL until
+   the deployment succeeds.
+6. Open **Advanced settings**, select **Python 3.12**, and leave secrets empty. Cloud
+   auto-detects the root `requirements.txt`; do not point it at `requirements-app.txt`.
+7. Click **Deploy** and watch the build log for the dependency install and app start.
+8. Smoke-test the deployed app: Grower Overview, Season & Weather, Crop History, Soil &
+   Sustainability, Field Explorer, basemap on/off, `ia-r1` NDVI, and `ia-r10` **Not
+   observed**.
+
+### Preflight from the repository root
+
+Reproduce the Cloud launch locally with the cloud-compatible Python and no private runtime
+environment:
+
+```bash
+python3.12 -m venv .venv-cloud
+.venv-cloud/bin/pip install -r requirements.txt
+env -u DATA_PIPELINE_DATA_ROOT .venv-cloud/bin/python -m streamlit run \
+  my-farm-advisor/dashboard/grower-intelligence-dashboard/app/app.py
+```
+
+The app must load **Bundled demo data** and show 10 fields / 2,598.4 ha without access to
+`~/my-farm-advisor-runtime`, USDA services, or any secret. The committed demo bundle is
+self-contained and every file is under the 1 MB asset limit.
 
 ## Regenerate the data bundle
 

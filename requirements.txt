@@ -1,0 +1,15 @@
+# Streamlit Community Cloud dependencies.
+#
+# Cloud runs from the repository root and auto-detects this file. The app
+# entrypoint is:
+#   my-farm-advisor/dashboard/grower-intelligence-dashboard/app/app.py
+#
+# Keep these pins identical to the dashboard's requirements-app.txt. They are
+# the verified application environment; do not add the geospatial data-pipeline
+# stack here.
+streamlit==1.68.0
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+plotly==7.2.0
+pydeck==0.9.3

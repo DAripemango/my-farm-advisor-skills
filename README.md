@@ -52,7 +52,9 @@ Install, run, and rebuild commands, all eight screenshots, the metric formulas, 
 insights, caveats, AI usage disclosure, and the final-project requirement matrix are in
 [`my-farm-advisor/dashboard/grower-intelligence-dashboard/README.md`](my-farm-advisor/dashboard/grower-intelligence-dashboard/README.md)
 and [`DASHBOARD_INFO.md`](my-farm-advisor/dashboard/grower-intelligence-dashboard/DASHBOARD_INFO.md).
-Status: Phase 3 complete; deployment and branch merge are intentionally out of scope.
+Status: deployment-ready for Streamlit Community Cloud on branch `final-project`; the app
+has not been deployed, and branch merge and the final PR remain pending. The root
+`requirements.txt` exists specifically for Cloud, which runs from the repository root.
 
 ## What the output looks like
 

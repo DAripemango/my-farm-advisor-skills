@@ -124,3 +124,44 @@ screenshots/            # Phase 3 documentation captures
 The demo provenance replaces the absolute runtime prefix with
 `${DATA_PIPELINE_DATA_ROOT}`. No raster, raw weather CSV, SDA cache, or
 multi-megabyte report is copied into the repository.
+
+## Streamlit Community Cloud
+
+Cloud deploys from the GitHub repository root, so it installs the root-level
+[`requirements.txt`](../../../requirements.txt) and reads the root
+`.streamlit/config.toml`. The dashboard-local `requirements-app.txt` is only for local
+environments; do not configure Cloud to use it.
+
+| Deployment setting | Value |
+| --- | --- |
+| Repository | `DAripemango/my-farm-advisor-skills` |
+| Branch | `final-project` |
+| Main file path | `my-farm-advisor/dashboard/grower-intelligence-dashboard/app/app.py` |
+| Python version | `3.12` |
+| Requirements file | `requirements.txt` at the repository root (auto-detected) |
+| Secrets | none |
+| Data backend | Bundled demo data (default) |
+
+Deployment steps:
+
+1. Sign in to <https://share.streamlit.io> with GitHub and authorize access to the repository
+   if prompted.
+2. Choose **Create app** → **Deploy a public app from GitHub**.
+3. Enter the repository, branch, and main file path above.
+4. Choose a globally unique app subdomain.
+5. In **Advanced settings**, select Python 3.12 and leave secrets empty.
+6. Deploy and watch the build log for `pip install -r requirements.txt` and a clean app start.
+7. Test all five tabs, basemap on/off, `ia-r1` NDVI, and the `ia-r10` **Not observed** state.
+
+Preflight from the repository root:
+
+```bash
+python3.12 -m venv .venv-cloud
+.venv-cloud/bin/pip install -r requirements.txt
+env -u DATA_PIPELINE_DATA_ROOT .venv-cloud/bin/python -m streamlit run \
+  my-farm-advisor/dashboard/grower-intelligence-dashboard/app/app.py
+```
+
+The default bundled backend must load 10 fields and 2,598.4 ha with no Coder runtime tree,
+USDA request, credential, or environment variable. No public dashboard URL exists until the
+Cloud deployment itself succeeds.

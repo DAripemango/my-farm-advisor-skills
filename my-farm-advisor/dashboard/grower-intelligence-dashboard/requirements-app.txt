@@ -1,5 +1,8 @@
 # Dashboard application environment. Install into a separate venv; do not
 # modify the data-pipeline build environment.
+#
+# Streamlit Community Cloud reads the repository-root requirements.txt. Keep
+# that file's pins identical to this one when dependencies change.
 streamlit==1.68.0
 pandas==3.1.1
 numpy==2.5.5
