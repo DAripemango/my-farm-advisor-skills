@@ -22,6 +22,38 @@ more power behind them. Expect the 🌱 and 🧬 trees to expand the most over t
 coming releases; their current examples are real and runnable, just fewer than
 what's coming.
 
+## Final project: Iowa grower intelligence dashboard
+
+A five-tab Streamlit application that joins ten Iowa field boundaries, survey-estimated
+SSURGO soil carbon, NASA POWER weather, Sentinel-2 NDVI, and USDA CDL crop history into one
+reproducible bundle — with missing data shown as missing, not filled.
+
+[![Iowa grower dashboard](my-farm-advisor/dashboard/grower-intelligence-dashboard/examples/iowa-grower/output/screenshots/01-grower-overview.png)](my-farm-advisor/dashboard/grower-intelligence-dashboard/README.md)
+
+- **Grower Overview** — 2,598.4 ha, 124.6 t C/ha survey SOC, 323,849 t C stock, 2025 crop
+  mix, SOC vs available water, interactive field-boundary map.
+- **Season & Weather** — three NASA POWER grid-cell series, monthly precipitation,
+  cumulative GDD, dry spells, frost and heavy-rain days.
+- **Crop History** — USDA CDL 2021–2025 area and a field × year rotation matrix.
+- **Soil & Sustainability** — survey SOC with an OM ÷ 2.0 sensitivity bound, OM/AWC,
+  coverage, map-unit detail, and the seven-gate audit.
+- **Field Explorer** — per-field data status, NDVI where observed, and an explicit
+  **Not observed** state for the seven fields without scenes.
+
+The app runs offline on the committed demo bundle. Quick start from the repository root:
+
+```bash
+cd my-farm-advisor/dashboard/grower-intelligence-dashboard
+python3 -m venv .venv && .venv/bin/pip install -r requirements-app.txt
+.venv/bin/python -m streamlit run app/app.py
+```
+
+Install, run, and rebuild commands, all eight screenshots, the metric formulas, analytical
+insights, caveats, AI usage disclosure, and the final-project requirement matrix are in
+[`my-farm-advisor/dashboard/grower-intelligence-dashboard/README.md`](my-farm-advisor/dashboard/grower-intelligence-dashboard/README.md)
+and [`DASHBOARD_INFO.md`](my-farm-advisor/dashboard/grower-intelligence-dashboard/DASHBOARD_INFO.md).
+Status: Phase 3 complete; deployment and branch merge are intentionally out of scope.
+
 ## What the output looks like
 
 Every figure below was rendered by a script in this repository from public,

@@ -118,6 +118,7 @@ weather_cells_daily.parquet
 ndvi_scenes.parquet
 provenance.json
 bundle_audit.md
+screenshots/            # Phase 3 documentation captures
 ```
 
 The demo provenance replaces the absolute runtime prefix with
