@@ -281,6 +281,44 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 | Strategy         | Crop strategy and maturity planning workflows                          | [`strategy/INDEX.md`](strategy/INDEX.md)                 |
 | Weather          | NASA POWER weather ingestion and downstream weather analysis           | [`weather/INDEX.md`](weather/INDEX.md)                   |
 
+### Assignment 2 Field-Level EDA
+
+The field-dataset workflow compares boundaries, NASA POWER weather, and 2021–2025 CDL crop
+history across 30 verified IL/IA/NE fields (150 field-years) and renders ten figures. Read the
+runbook at [`eda/eda-field-dataset/GUIDE.md`](eda/eda-field-dataset/GUIDE.md), then open the
+reviewed single-page report at
+[`eda/eda-field-dataset/report/assignment-2-eda.html`](eda/eda-field-dataset/report/assignment-2-eda.html).
+Open the HTML locally or download it with the `report/figures/` folder beside it.
+
+### Grower Intelligence Dashboard
+
+The final-project application turns the same farm evidence into a five-tab Streamlit
+dashboard for a 2,598.4 ha Iowa grower: ten field boundaries, survey-estimated SSURGO soil
+carbon, three NASA POWER weather cells, Sentinel-2 NDVI where scenes exist, and five years
+of USDA CDL crop history.
+
+| Grower Overview | Soil & Sustainability |
+| --- | --- |
+| [![Grower overview](dashboard/grower-intelligence-dashboard/examples/iowa-grower/output/screenshots/01-grower-overview.png)](dashboard/grower-intelligence-dashboard/examples/iowa-grower/output/screenshots/01-grower-overview.png) | [![Soil and sustainability](dashboard/grower-intelligence-dashboard/examples/iowa-grower/output/screenshots/05-soil-sustainability.png)](dashboard/grower-intelligence-dashboard/examples/iowa-grower/output/screenshots/05-soil-sustainability.png) |
+
+The app is evidence-first: weather is reported per grid cell, soil carbon is a
+survey-estimated stock (not a sequestration rate), and NDVI is shown only where scenes exist.
+Run it from
+[`dashboard/grower-intelligence-dashboard/`](dashboard/grower-intelligence-dashboard/README.md):
+
+```bash
+cd my-farm-advisor/dashboard/grower-intelligence-dashboard
+python3 -m venv .venv && .venv/bin/pip install -r requirements-app.txt
+.venv/bin/python -m streamlit run app/app.py
+```
+
+Metric formulas, coverage limits, farmer/agronomist decisions, AI usage, and the
+grading-requirement matrix are in
+[`DASHBOARD_INFO.md`](dashboard/grower-intelligence-dashboard/DASHBOARD_INFO.md). The app is
+deployment-ready for Streamlit Community Cloud from the repository root; exact repository,
+branch, entrypoint, and dependency-file settings are in the dashboard
+[`README.md`](dashboard/grower-intelligence-dashboard/README.md#deploy-to-streamlit-community-cloud).
+
 ## Typical Workflow
 
 ```mermaid

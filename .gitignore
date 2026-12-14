@@ -3,6 +3,8 @@ node_modules/
 data/
 .my-farm-advisor-runtime/
 .sisyphus/
+.venv/
+.venv-cloud/
 
 # Generated outputs
 dist/

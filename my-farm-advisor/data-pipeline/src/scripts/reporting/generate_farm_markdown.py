@@ -73,6 +73,8 @@ _CODE_PATHS = [
     _CROP_STRATEGY_SKILL / "crop_strategy.py",
     _FARM_INTEL_SKILL / "reporting.py",
     _CDL_SKILL / "cdl_reporting.py",
+    _CDL_SKILL / "cdl_legend.py",
+    _CDL_SKILL / "cdl_class_codes.csv",
     _HEADLANDS_SKILL / "headlands_ring.py",
     _WEATHER_SKILL / "weather_reporting.py",
     _LIB / "paths.py",

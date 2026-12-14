@@ -1,0 +1,27 @@
+{
+  "2021": {
+    "crop": "Soybeans",
+    "caption": "2021 Soybeans (CDL 98.6% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.17 on 20 Mar to 0.89 on 22 Aug to 0.27 on 30 Nov. Season precipitation 638 mm; cumulative GDD 1,960 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+    "figure": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2021_soybeans.png"
+  },
+  "2022": {
+    "crop": "Corn",
+    "caption": "2022 Corn (CDL 98.4% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.09 on 27 Mar to 0.63 on 4 Aug to 0.10 on 25 Nov. Season precipitation 510 mm; cumulative GDD 1,898 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+    "figure": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2022_corn.png"
+  },
+  "2023": {
+    "crop": "Soybeans",
+    "caption": "2023 Soybeans (CDL 98.4% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.09 on 27 Mar to 0.64 on 22 Aug to 0.09 on 12 Nov. Season precipitation 533 mm; cumulative GDD 1,991 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+    "figure": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2023_soybeans.png"
+  },
+  "2024": {
+    "crop": "Corn",
+    "caption": "2024 Corn (CDL 97.6% of field pixels). 9 usable Sentinel-2 observations; NDVI 0.10 on 1 Mar to 0.59 on 3 Aug to 0.09 on 29 Nov. Season precipitation 889 mm; cumulative GDD 1,838 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+    "figure": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2024_corn.png"
+  },
+  "2025": {
+    "crop": "Soybeans",
+    "caption": "2025 Soybeans (CDL 90.4% of field pixels). 8 usable Sentinel-2 observations (1 scene unusable); NDVI 0.10 on 8 Apr to 0.68 on 26 Aug to 0.09 on 4 Nov. Season precipitation 882 mm; cumulative GDD 1,804 \u00b0C\u00b7day (base 10 \u00b0C, cap 30 \u00b0C).",
+    "figure": "my-farm-advisor/eda/eda-field-season/report/dashboards/ia-r3_2025_soybeans.png"
+  }
+}
